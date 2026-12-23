@@ -1,8 +1,8 @@
 /* ============================================================
-   ORDO TEST — Complete token system
-   Ordo uses cool gray surfaces, soft shadows, and rounded corners.
-   Uniform backgrounds keep their opacity when focus changes.
-   Focus emphasizes borders and shadows without dimming the panel.
+   ORDO — Complete token system
+   A quiet, minimal interface shared with ADB Scan: neutral surfaces,
+   hairline borders, soft radii, and very little color. The accent marks
+   links, focus, and active controls.
 
    Architecture:
     1. Base tokens         — HSL source, grayscale, palette
@@ -32,39 +32,42 @@
 
 body {
   /* --- HSL coordinates --- */
-  --ordo-h: 240;               /* cool hue of the grayscale palette   */
-  --ordo-s: 6%;                /* base saturation                     */
-  --ordo-l: 10.5%;             /* lightness of the darkest background   */
+  --ordo-h: 240;               /* tint of the grayscale palette       */
+  --ordo-s: 0%;                /* neutral by default                  */
+  --ordo-l: 9.8%;              /* lightness of the note background    */
 
   /* --- Derived dark grayscale --- */
-  --ordo-bg-0: hsl(var(--ordo-h), var(--ordo-s), var(--ordo-l));
-  --ordo-bg-1: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l) + 3%));
-  --ordo-bg-2: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l) + 6%));
-  --ordo-bg-hover: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l) + 10%));
-  --ordo-border-rest: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l) + 13%));
-  --ordo-border-focus: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l) + 34.5%));
+  --ordo-bg-0: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l) + 2.4%));
+  --ordo-bg-1: hsl(var(--ordo-h), var(--ordo-s), var(--ordo-l));
+  --ordo-bg-2: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l) + 5%));
+  --ordo-bg-card: var(--ordo-bg-0);
+  --ordo-bg-popover: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l) + 6%));
+  --ordo-bg-code: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l) + 4%));
+  --ordo-bg-hover: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l) + 8%));
+  --ordo-border-rest: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l) + 8%));
+  --ordo-border-focus: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l) + 15%));
 
-  /* --- Dark text: lighter tones use more saturation for a cool tint --- */
-  --ordo-text-1: hsl(var(--ordo-h), calc(var(--ordo-s) * 2 + 2%), calc(var(--ordo-l) + 78%));
-  --ordo-text-2: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l) + 56%));
-  --ordo-text-3: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l) + 37%));
+  /* --- Three levels of dark text --- */
+  --ordo-text-1: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l) + 83%));
+  --ordo-text-2: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l) + 52%));
+  --ordo-text-3: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l) + 38%));
 
-  /* --- Default #73645F accent; customizable in Obsidian --- */
-  --accent-h: 15;
-  --accent-s: 9.52381%;
-  --accent-l: 41.176471%;
+  /* --- Default terracotta accent; customizable in Obsidian --- */
+  --accent-h: 14.8;
+  --accent-s: 51.2%;
+  --accent-l: 48.2%;
   --ordo-accent: var(--color-accent);
   --ordo-accent-hover: var(--color-accent-1);
 
-  /* --- Muted extended palette --- */
-  --ordo-red: #c98181;
-  --ordo-orange: #c99a6b;
-  --ordo-yellow: #c2b071;
-  --ordo-green: #83ae83;
-  --ordo-cyan: #6fadad;
-  --ordo-blue: #8098bd;
-  --ordo-purple: #9d8bbd;
-  --ordo-pink: #bd84a5;
+  /* --- Semantic palette --- */
+  --ordo-red: #ff7b63;
+  --ordo-orange: #ffa348;
+  --ordo-yellow: #f8e45c;
+  --ordo-green: #8ff0a4;
+  --ordo-cyan: #7bd5e0;
+  --ordo-blue: #78aeed;
+  --ordo-purple: #dc8add;
+  --ordo-pink: #f2a0c4;
 
   /* --- Dimming tokens --- */
   --ordo-image-dim: 0.78;
@@ -94,12 +97,12 @@ body {
   --ordo-radius-xs: 4px;
   --ordo-radius-s: 8px;
   --ordo-radius-m: 12px;
-  --ordo-radius-l: 18px;
+  --ordo-radius-l: 14px;
   --ordo-radius-xl: 24px;
   --ordo-radius-full: 9999px;
 
   /* --- Floating panel spacing --- */
-  --ordo-gutter: 14px;
+  --ordo-gutter: 10px;
 
   /* --- Panel divider --- */
   --ordo-divider: var(--ordo-c-border-rest);
@@ -107,15 +110,11 @@ body {
 
   /* --- Shadows --- */
   --ordo-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.12);
-  --ordo-shadow-s: 0 1px 2px rgb(0 0 0 / 0.25), 0 2px 8px rgb(0 0 0 / 0.18);
   --ordo-shadow-m: 0 2px 4px rgb(0 0 0 / 0.25), 0 4px 16px rgb(0 0 0 / 0.20);
-  --ordo-shadow-l: 0 2px 8px rgb(0 0 0 / 0.30), 0 8px 32px rgb(0 0 0 / 0.25);
-  --ordo-shadow-xl: 0 4px 16px rgb(0 0 0 / 0.35), 0 12px 48px rgb(0 0 0 / 0.30);
-  --ordo-shadow-rest: var(--ordo-shadow-s);
-  --ordo-shadow-focus: var(--ordo-shadow-l);
-  --ordo-shadow-ink: rgb(0 0 0 / 0.25);
-  --ordo-code-halo: 0 0 0 1px color-mix(in srgb, var(--text-normal) 9%, transparent),
-    0 0 16px 2px color-mix(in srgb, var(--text-normal) 6%, transparent);
+  /* Surfaces rest flat; only floating layers cast a shadow. */
+  --ordo-shadow-rest: 0 0 transparent;
+  --ordo-shadow-focus: 0 8px 32px rgb(0 0 0 / 0.36);
+  --ordo-code-halo: 0 0 0 1px var(--ordo-c-border-focus), 0 0 transparent;
 
   /* --- Animations --- */
   --ordo-duration-none: 0ms;
@@ -134,9 +133,9 @@ body {
     color var(--ordo-duration-normal) var(--ordo-ease);
 
   /* --- Typography --- */
-  --ordo-font-ui: var(--font-default);
+  --ordo-font-ui: 'Inter', 'Inter Display', var(--font-default);
   --ordo-font-text: var(--ordo-font-ui);
-  --ordo-font-mono: var(--font-monospace-default);
+  --ordo-font-mono: 'JetBrains Mono', 'Fira Code', var(--font-monospace-default);
   --ordo-font-size-xs: 11px;
   --ordo-font-size-s: 12px;
   --ordo-font-size-m: 13px;
@@ -168,7 +167,7 @@ body {
   --ordo-z-dragged: 80;
 
   /* --- Border --- */
-  --ordo-border-width: 2px;
+  --ordo-border-width: 1px;
 
   /* --- Code line height --- */
   --ordo-code-line-height: 1.6;
@@ -208,7 +207,7 @@ body {
   --ordo-c-text-2: var(--ordo-text-2);
   --ordo-c-text-3: var(--ordo-text-3);
   --ordo-c-text-faint: var(--ordo-text-3);
-  --ordo-c-text-on-accent: var(--ordo-text-1);
+  --ordo-c-text-on-accent: #fff;
   --ordo-c-text-error: var(--ordo-red);
   --ordo-c-text-warning: var(--ordo-orange);
   --ordo-c-text-success: var(--ordo-green);
@@ -217,51 +216,69 @@ body {
   --ordo-c-accent: var(--ordo-accent);
   --ordo-c-accent-hover: var(--ordo-accent-hover);
 
+  /* Fields, rows, and the high-contrast primary action */
+  --ordo-c-bg-card: var(--ordo-bg-card);
+  --ordo-c-bg-popover: var(--ordo-bg-popover);
+  --ordo-c-field: rgb(255 255 255 / 0.06);
+  --ordo-c-field-hover: rgb(255 255 255 / 0.09);
+  --ordo-c-selected: rgb(255 255 255 / 0.10);
+  --ordo-c-primary: #efefef;
+  --ordo-c-primary-hover: #fff;
+  --ordo-c-primary-text: #191919;
+  --ordo-c-accent-text: color-mix(in srgb, var(--ordo-accent) 75%, #fff);
+  --ordo-c-focus-ring: color-mix(in srgb, var(--ordo-accent) 65%, transparent);
+
   /* Selection */
   --ordo-c-selection: rgb(255 255 255 / 0.14);
   --ordo-c-highlight: rgb(194 176 113 / 0.32);
   --ordo-c-highlight-active: rgb(255 255 255 / 0.12);
 
   /* Hover overlays */
-  --ordo-c-hover-overlay: rgb(255 255 255 / 0.04);
-  --ordo-c-hover-active-overlay: rgb(255 255 255 / 0.07);
+  --ordo-c-hover-overlay: rgb(255 255 255 / 0.06);
+  --ordo-c-hover-active-overlay: rgb(255 255 255 / 0.10);
 
   /* Images */
   --ordo-c-image-dim: var(--ordo-image-dim);
 }
 
 /* --- Light mode tokens ---
-   Cool gray surfaces with dark text and configurable lightness.
-   Native components and print styles may also use pure white. */
+   Near-white surfaces with white cards and configurable lightness. */
 .theme-light {
-  --ordo-l-light: 74%;
+  --ordo-l-light: 97.6%;
 
-  --ordo-bg-0: hsl(var(--ordo-h), var(--ordo-s), var(--ordo-l-light));
-  --ordo-bg-1: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l-light) + 5%));
-  --ordo-bg-2: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l-light) + 7.5%));
-  --ordo-bg-hover: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l-light) + 1%));
-  --ordo-border-rest: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l-light) - 6.5%));
-  --ordo-border-focus: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l-light) - 35%));
+  --ordo-bg-0: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l-light) + 0.4%));
+  --ordo-bg-1: hsl(var(--ordo-h), var(--ordo-s), var(--ordo-l-light));
+  --ordo-bg-2: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l-light) - 2.5%));
+  --ordo-bg-card: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l-light) + 2.4%));
+  --ordo-bg-popover: var(--ordo-bg-card);
+  --ordo-bg-code: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l-light) - 3.5%));
+  --ordo-bg-hover: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l-light) - 5%));
+  --ordo-border-rest: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l-light) - 9%));
+  --ordo-border-focus: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l-light) - 16%));
 
-  --ordo-text-1: hsl(var(--ordo-h), calc(var(--ordo-s) * 2 + 2%), calc(var(--ordo-l-light) - 70%));
-  --ordo-text-2: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l-light) - 46%));
-  --ordo-text-3: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l-light) - 31%));
+  --ordo-text-1: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l-light) - 87.6%));
+  --ordo-text-2: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l-light) - 56%));
+  --ordo-text-3: hsl(var(--ordo-h), var(--ordo-s), calc(var(--ordo-l-light) - 43%));
 
-  --ordo-red: #a85252;
-  --ordo-orange: #a86b3d;
-  --ordo-yellow: #8a7526;
-  --ordo-green: #5c8a5c;
-  --ordo-cyan: #3f8a8a;
-  --ordo-blue: #55719e;
-  --ordo-purple: #7563a0;
-  --ordo-pink: #9e5578;
+  --ordo-red: #c01c28;
+  --ordo-orange: #b34700;
+  --ordo-yellow: #8a6103;
+  --ordo-green: #1b7a4d;
+  --ordo-cyan: #0f6f80;
+  --ordo-blue: #1a65c0;
+  --ordo-purple: #813d9c;
+  --ordo-pink: #a8326c;
 
-  --ordo-shadow-s: 0 1px 2px rgb(0 0 0 / 0.07), 0 2px 8px rgb(0 0 0 / 0.06);
   --ordo-shadow-m: 0 2px 4px rgb(0 0 0 / 0.08), 0 4px 16px rgb(0 0 0 / 0.07);
-  --ordo-shadow-l: 0 2px 8px rgb(0 0 0 / 0.10), 0 8px 32px rgb(0 0 0 / 0.12);
-  --ordo-shadow-rest: var(--ordo-shadow-s);
-  --ordo-shadow-focus: var(--ordo-shadow-l);
-  --ordo-shadow-ink: rgb(0 0 0 / 0.13);
+  --ordo-shadow-focus: 0 8px 32px rgb(0 0 0 / 0.12);
+
+  --ordo-c-field: rgb(0 0 0 / 0.055);
+  --ordo-c-field-hover: rgb(0 0 0 / 0.08);
+  --ordo-c-selected: rgb(0 0 0 / 0.07);
+  --ordo-c-primary: #191919;
+  --ordo-c-primary-hover: #303030;
+  --ordo-c-primary-text: #fff;
+  --ordo-c-accent-text: color-mix(in srgb, var(--ordo-accent) 88%, #000);
 
   /* Light semantic tokens */
   --ordo-c-bg-base: var(--ordo-bg-0);
@@ -286,15 +303,13 @@ body {
 
   /* Light semantic overrides */
   --background-modifier-hover: rgb(0 0 0 / 0.045);
-  --background-modifier-active-hover: rgb(0 0 0 / 0.08);
+  --background-modifier-active-hover: rgb(0 0 0 / 0.07);
   --background-modifier-cover: hsl(var(--ordo-h), var(--ordo-s), 15% / 0.35);
   --workspace-background-translucent: hsl(var(--ordo-h), var(--ordo-s), var(--ordo-l-light) / 0.85);
   --text-selection: rgb(0 0 0 / 0.14);
   --text-highlight-bg: rgb(214 168 61 / 0.30);
   --text-highlight-bg-active: rgb(0 0 0 / 0.09);
   --active-line-bg: rgb(0 0 0 / 0.03);
-  --text-on-accent: var(--ordo-bg-2);
-  --checkbox-marker-color: var(--ordo-bg-2);
 
   /* Syntax retains its hues with enough contrast against light gray. */
   --code-comment: var(--ordo-c-text-2);
@@ -305,11 +320,6 @@ body {
   --code-property: color-mix(in srgb, var(--ordo-cyan) 50%, var(--ordo-c-text-1));
   --code-tag: color-mix(in srgb, var(--ordo-red) 50%, var(--ordo-c-text-1));
   --code-value: color-mix(in srgb, var(--ordo-orange) 50%, var(--ordo-c-text-1));
-}
-
-.theme-light .callout[data-callout="note"],
-.theme-light .callout[data-callout="quote"] {
-  --callout-color: 122, 122, 134;
 }
 
 /* ============================================================
@@ -331,8 +341,8 @@ body {
   --background-modifier-active-hover: var(--ordo-c-hover-active-overlay);
   --background-modifier-border: var(--ordo-c-border-rest);
   --background-modifier-border-hover: var(--ordo-c-border-focus);
-  --background-modifier-border-focus: var(--ordo-c-border-focus);
-  --background-modifier-box-shadow: var(--ordo-shadow-rest);
+  --background-modifier-border-focus: var(--ordo-c-focus-ring);
+  --background-modifier-box-shadow: var(--ordo-shadow-focus);
   --background-modifier-cover: var(--ordo-c-bg-overlay);
   --background-modifier-success: var(--ordo-green);
   --background-modifier-error: var(--ordo-red);
@@ -342,7 +352,7 @@ body {
   --text-normal: var(--ordo-c-text-1);
   --text-muted: var(--ordo-c-text-2);
   --text-faint: var(--ordo-c-text-3);
-  --text-on-accent: var(--ordo-c-text-1);
+  --text-on-accent: var(--ordo-c-text-on-accent);
   --text-selection: var(--ordo-c-selection);
   --text-highlight-bg: var(--ordo-c-highlight);
   --text-highlight-bg-active: var(--ordo-c-highlight-active);
@@ -350,12 +360,12 @@ body {
   --text-error: var(--ordo-c-text-error);
 
   /* --- Interactive accent --- */
-  --interactive-normal: var(--ordo-c-bg-elevated);
-  --interactive-hover: var(--ordo-c-bg-hover);
+  --interactive-normal: var(--ordo-c-field);
+  --interactive-hover: var(--ordo-c-field-hover);
   --interactive-accent: var(--ordo-c-accent);
   --interactive-accent-hover: var(--ordo-c-accent-hover);
-  --text-accent: var(--ordo-c-text-1);
-  --text-accent-hover: var(--ordo-c-text-2);
+  --text-accent: var(--ordo-c-accent-text);
+  --text-accent-hover: var(--ordo-c-text-1);
 
   /* --- Icons --- */
   --icon-color: var(--ordo-c-text-2);
@@ -365,8 +375,11 @@ body {
 
   /* --- Window frame --- */
   --titlebar-background: var(--ordo-c-bg-base);
-  --titlebar-background-focused: var(--ordo-c-bg-surface);
+  --titlebar-background-focused: var(--ordo-c-bg-base);
   --titlebar-text-color-focused: var(--ordo-c-text-1);
+  /* A hairline separates the custom title bar from the workspace. */
+  --titlebar-border-width: var(--ordo-border-width);
+  --titlebar-border-color: var(--ordo-divider);
   --divider-color: var(--ordo-divider);
   --divider-color-hover: var(--ordo-divider-hover);
   --divider-width: var(--ordo-border-width);
@@ -377,16 +390,16 @@ body {
 
   /* --- Navigation --- */
   --ordo-nav-padding-inline: 10px;
-  --nav-item-padding: 7px var(--ordo-nav-padding-inline);
+  --nav-item-padding: 6px var(--ordo-nav-padding-inline);
   --nav-item-parent-spacing: 2px;
   --nav-item-children-padding-left: 14px;
   --nav-item-color: var(--ordo-c-text-2);
   --nav-item-color-hover: var(--ordo-c-text-1);
   --nav-item-color-active: var(--ordo-c-text-1);
   --nav-item-color-selected: var(--ordo-c-text-1);
-  --nav-item-background-hover: var(--ordo-c-bg-hover);
-  --nav-item-background-active: var(--ordo-c-bg-elevated);
-  --nav-item-background-selected: var(--ordo-c-bg-elevated);
+  --nav-item-background-hover: var(--ordo-c-hover-overlay);
+  --nav-item-background-active: var(--ordo-c-selected);
+  --nav-item-background-selected: var(--ordo-c-selected);
   --nav-item-border-radius: var(--ordo-radius-s);
   --nav-item-radius: var(--ordo-radius-s);
   --nav-indentation-guide-color: var(--ordo-c-border-rest);
@@ -400,15 +413,15 @@ body {
   --collapse-icon-color: var(--ordo-c-text-3);
 
   /* --- Checkboxes --- */
-  --checkbox-color: var(--ordo-c-border-focus);
-  --checkbox-color-hover: var(--ordo-c-text-2);
-  --checkbox-border-color: var(--ordo-c-border-rest);
-  --checkbox-marker-color: var(--ordo-c-bg-surface);
+  --checkbox-color: var(--ordo-c-accent);
+  --checkbox-color-hover: var(--ordo-c-accent-hover);
+  --checkbox-border-color: var(--ordo-c-border-focus);
+  --checkbox-marker-color: var(--ordo-c-text-on-accent);
 
   /* --- Code --- */
-  --code-background: var(--ordo-c-bg-base);
+  --code-background: var(--ordo-bg-code);
   --code-normal: var(--ordo-c-text-1);
-  --code-radius: var(--ordo-radius-s);
+  --code-radius: 10px;
   --code-comment: color-mix(in srgb, var(--ordo-c-text-3) 85%, var(--ordo-c-text-1));
   --code-function: var(--ordo-blue);
   --code-keyword: var(--ordo-purple);
@@ -421,7 +434,7 @@ body {
   --code-value: var(--ordo-orange);
 
   /* --- Links --- */
-  --link-color: color-mix(in srgb, var(--ordo-c-accent) 25%, var(--ordo-c-text-1));
+  --link-color: var(--ordo-c-accent-text);
   --link-color-hover: var(--ordo-c-text-1);
   --link-decoration: underline;
   --link-decoration-hover: underline;
@@ -436,21 +449,20 @@ body {
 
   /* --- Tags --- */
   --tag-size: 0.8em;
-  --tag-padding-y: 0.125em;
-  --tag-padding-x: 0.5em;
-  --tag-radius: 4px;
-  --tag-background: var(--ordo-c-bg-elevated);
-  --tag-background-hover: var(--tag-background);
-  --tag-color: var(--ordo-c-text-1);
-  --tag-color-hover: var(--ordo-c-text-1);
-  --tag-border-color: var(--ordo-c-border-rest);
-  --tag-border-color-hover: var(--tag-border-color);
-  --tag-border-width: var(--ordo-border-width);
+  --tag-padding-y: 0.15em;
+  --tag-padding-x: 0.65em;
+  --tag-radius: 6px;
+  --tag-weight: 500;
+  --tag-background: color-mix(in srgb, var(--ordo-c-accent) 12%, transparent);
+  --tag-background-hover: color-mix(in srgb, var(--ordo-c-accent) 20%, transparent);
+  --tag-color: var(--ordo-c-accent-text);
+  --tag-color-hover: var(--ordo-c-accent-text);
+  --tag-border-width: 0px;
 
   /* --- Callouts --- */
   --callout-border-width: var(--ordo-border-width);
   --callout-border-opacity: 1;
-  --callout-radius: var(--ordo-radius-s);
+  --callout-radius: var(--ordo-radius-m);
   --callout-padding: 1rem 1.25rem;
   --callout-title-padding: 0;
   --callout-content-padding: 0;
@@ -459,7 +471,7 @@ body {
   --callout-blend-mode: normal;
 
   /* --- Blockquotes --- */
-  --blockquote-border-thickness: 3px;
+  --blockquote-border-thickness: 2px;
   --blockquote-border-color: var(--ordo-c-border-focus);
   --blockquote-color: var(--text-muted);
   --blockquote-style: italic;
@@ -471,17 +483,17 @@ body {
   --table-selection-border-color: var(--ordo-c-border-focus);
 
   /* --- Forms and menus --- */
-  --modal-border-color: var(--ordo-c-border-focus);
-  --modal-background: var(--ordo-c-bg-surface);
-  --prompt-border-color: var(--ordo-c-border-focus);
-  --dropdown-background: var(--ordo-c-bg-elevated);
-  --setting-items-background: transparent;
-  --setting-items-border-width: 0px;
+  --modal-border-color: var(--ordo-c-border-rest);
+  --modal-background: var(--ordo-c-bg-card);
+  --prompt-border-color: var(--ordo-c-border-rest);
+  --dropdown-background: var(--ordo-c-field);
+  --input-radius: var(--ordo-radius-s);
+  --input-font-weight: 500;
 
   /* --- Scrollbar --- */
-  --scrollbar-active-thumb-bg: var(--ordo-c-border-focus);
+  --scrollbar-active-thumb-bg: color-mix(in srgb, var(--text-normal) 32%, transparent);
   --scrollbar-bg: transparent;
-  --scrollbar-thumb-bg: var(--ordo-c-border-rest);
+  --scrollbar-thumb-bg: color-mix(in srgb, var(--text-normal) 20%, transparent);
 
   /* --- Canvas --- */
   --canvas-dot-pattern: var(--ordo-c-border-rest);
@@ -507,7 +519,7 @@ body {
 
   /* --- Progress --- */
   --progress-outline: var(--ordo-c-border-rest);
-  --progress-complete: var(--ordo-c-border-focus);
+  --progress-complete: var(--ordo-c-accent);
 
   /* --- Calendar --- */
   --calendar-dot-active: var(--ordo-c-text-3);
@@ -531,14 +543,14 @@ body {
   --color-blue: var(--ordo-blue);
   --color-purple: var(--ordo-purple);
   --color-pink: var(--ordo-pink);
-  --color-red-rgb: 201, 129, 129;
-  --color-orange-rgb: 201, 154, 107;
-  --color-yellow-rgb: 194, 176, 113;
-  --color-green-rgb: 131, 174, 131;
-  --color-cyan-rgb: 111, 173, 173;
-  --color-blue-rgb: 128, 152, 189;
-  --color-purple-rgb: 157, 139, 189;
-  --color-pink-rgb: 189, 132, 165;
+  --color-red-rgb: 255, 123, 99;
+  --color-orange-rgb: 255, 163, 72;
+  --color-yellow-rgb: 248, 228, 92;
+  --color-green-rgb: 143, 240, 164;
+  --color-cyan-rgb: 123, 213, 224;
+  --color-blue-rgb: 120, 174, 237;
+  --color-purple-rgb: 220, 138, 221;
+  --color-pink-rgb: 242, 160, 196;
   --chart-color-1: var(--ordo-blue);
   --chart-color-2: var(--ordo-red);
   --chart-color-3: var(--ordo-yellow);
@@ -559,14 +571,14 @@ body {
   --color-blue: var(--ordo-blue);
   --color-purple: var(--ordo-purple);
   --color-pink: var(--ordo-pink);
-  --color-red-rgb: 168, 82, 82;
-  --color-orange-rgb: 168, 107, 61;
-  --color-yellow-rgb: 138, 117, 38;
-  --color-green-rgb: 92, 138, 92;
-  --color-cyan-rgb: 63, 138, 138;
-  --color-blue-rgb: 85, 113, 158;
-  --color-purple-rgb: 117, 99, 160;
-  --color-pink-rgb: 158, 85, 120;
+  --color-red-rgb: 192, 28, 40;
+  --color-orange-rgb: 179, 71, 0;
+  --color-yellow-rgb: 138, 97, 3;
+  --color-green-rgb: 27, 122, 77;
+  --color-cyan-rgb: 15, 111, 128;
+  --color-blue-rgb: 26, 101, 192;
+  --color-purple-rgb: 129, 61, 156;
+  --color-pink-rgb: 168, 50, 108;
 }
 
 /* ============================================================
@@ -580,6 +592,13 @@ body {
   --list-spacing: var(--ordo-list-spacing);
   --line-height-normal: var(--ordo-line-height);
   --line-height-tight: var(--ordo-line-height-tight);
+  /* Headings stay semibold rather than heavy. */
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --inline-title-weight: 600;
+  --bold-weight: 600;
 }
 
 body {
@@ -603,13 +622,23 @@ body {
 }
 
 /* ============================================================
-   6 · APP SHELL — panels as floating cards
+   6 · APP SHELL — a flat sidebar column beside the note surface
    ============================================================ */
 
-.workspace-split.mod-root,
-.workspace-split.mod-horizontal,
-.workspace-split.mod-vertical {
+.workspace-split.mod-root {
+  background: var(--ordo-c-bg-surface);
+}
+
+/* The header shares the note's color, as in ADB Scan. */
+body:not(.is-mobile) .workspace .workspace-split.mod-root .workspace-tab-header-container {
+  --tab-container-background: var(--ordo-c-bg-surface);
+  background-color: var(--ordo-c-bg-surface);
+}
+
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
   background: var(--ordo-c-bg-base);
+  margin: 0;
 }
 
 /* Keep dividers visible at rest with a wider grab area.
@@ -630,99 +659,60 @@ body {
   border-color: var(--ordo-divider-hover);
 }
 
-/* REST */
-.workspace-split.mod-root .workspace-leaf,
-.workspace-sidedock-vault-profile {
-  box-sizing: border-box;
-  border-radius: var(--ordo-radius-m);
-}
-
 .workspace-leaf-content {
-  /* Keep background opacity unchanged when focus moves. Dimming this
-     container also composites its scroll areas over other surfaces. */
+  /* Keep background opacity unchanged when focus moves. */
   background: var(--ordo-c-bg-surface);
 }
 
+.mod-left-split .workspace-leaf-content,
+.mod-right-split .workspace-leaf-content {
+  background: var(--ordo-c-bg-base);
+}
+
+/* The header blends into the surface below it. */
 .view-header {
-  background: var(--ordo-c-bg-surface);
-  margin: 0;
-  border: 0;
-  border-bottom: var(--ordo-border-width) solid var(--ordo-c-border-rest);
-  border-radius: var(--ordo-radius-m) var(--ordo-radius-m) 0 0;
+  background: transparent;
+  border-bottom: var(--ordo-border-width) solid transparent;
 }
 
 .view-header-title {
   text-overflow: ellipsis;
+  font-weight: 600;
 }
 
 .view-actions {
   --icon-color-active: var(--ordo-c-text-1);
 }
 
-.workspace-sidedock-vault-profile {
-  border-color: var(--ordo-c-border-rest);
-}
-
+/* The vault profile is one quiet context card. */
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile,
 body:not(.is-mobile) .workspace-split.mod-right-split .workspace-sidedock-vault-profile {
+  box-sizing: border-box;
   flex: 0 0 auto;
-  width: calc(100% - 16px);
-  background: var(--ordo-bg-1);
+  width: calc(100% - var(--ordo-gutter) * 2);
+  background: color-mix(in srgb, var(--text-normal) 3.5%, transparent);
   border: var(--ordo-border-width) solid var(--ordo-c-border-rest);
-  border-radius: var(--ordo-radius-s);
-  box-shadow: var(--ordo-shadow-rest);
-  margin: var(--ordo-gutter) 10px var(--ordo-gutter) 6px;
-  padding: 12px 14px;
+  border-radius: var(--ordo-radius-m);
+  margin: var(--ordo-gutter);
+  padding: 10px 12px;
   overflow: hidden;
   transition: var(--ordo-transition);
+}
+
+body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:hover,
+body:not(.is-mobile) .workspace-split.mod-right-split .workspace-sidedock-vault-profile:hover {
+  border-color: var(--ordo-c-border-focus);
 }
 
 .workspace-drawer-vault-switcher {
   min-width: 0;
   flex-wrap: nowrap;
   overflow: hidden;
-}
-
-body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container:hover,
-body:not(.is-mobile) .workspace-split.mod-right-split .workspace-tab-container:hover,
-body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:hover,
-body:not(.is-mobile) .workspace-split.mod-right-split .workspace-sidedock-vault-profile:hover {
-  border-top-color: var(--ordo-c-border-focus);
-  border-right-color: var(--ordo-c-border-focus);
-  border-bottom-color: var(--ordo-c-border-focus);
-  border-left-color: var(--ordo-c-border-focus);
-}
-
-/* Sidebars */
-.workspace-split.mod-left-split,
-.workspace-split.mod-right-split {
-  background: var(--ordo-c-bg-base);
-}
-
-.mod-left-split,
-.mod-right-split {
-  margin: 0;
-}
-
-.workspace-tab-container {
-  box-sizing: border-box;
-  background: var(--ordo-c-bg-surface);
-  border: var(--ordo-border-width) solid var(--ordo-c-border-rest);
-  border-radius: var(--ordo-radius-m);
-  box-shadow: var(--ordo-shadow-rest);
-  margin: var(--ordo-gutter) 10px var(--ordo-gutter) 6px;
-  width: calc(100% - 16px);
-  overflow: hidden;
-}
-
-body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container,
-body:not(.is-mobile) .workspace-split.mod-right-split .workspace-tab-container {
-  transition: border-color var(--ordo-duration-normal) var(--ordo-ease);
+  font-weight: 600;
 }
 
 /* Rounded outlines follow the native shape. The fill stays inside
    the border to prevent halos along the curves. */
-.workspace-tab-container,
 .workspace-sidedock-vault-profile,
 .callout,
 input[type='text'],
@@ -761,40 +751,94 @@ span[src$="#interface"] img,
   background-clip: padding-box;
 }
 
-/* FOCUS: change the outline while keeping the fill uniform. */
-.workspace-tabs.mod-active > .workspace-tab-container,
-.workspace-tab-container:focus-within {
-  border-color: var(--ordo-c-border-focus);
-  box-shadow: var(--ordo-shadow-focus);
+/* --- Window controls, matching ADB Scan --- */
+/* Small round buttons with a faint fill and a slightly dimmed glyph.
+   macOS keeps its native traffic lights. */
+body.is-hidden-frameless:not(.mod-macos, .is-fullscreen, .mod-system-rtl) {
+  --frame-right-space: calc(110px - var(--frame-ribbon-right));
 }
 
-/* The active tab and its note form a continuous surface.
-   Side panels retain floating cards; the main panel extends to
-   the tab bar, matching Obsidian's native layout. */
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-container {
-  margin: 0;
-  width: 100%;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
+body.is-frameless:not(.mod-macos) .titlebar-button-container.mod-right {
+  align-items: center;
+  gap: var(--ordo-space-5);
+  height: calc(var(--header-height) - 1px);
+  padding-inline: var(--ordo-space-2) 10px;
 }
 
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-leaf,
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .view-header {
-  border-radius: 0;
+body.is-frameless.is-hidden-frameless:not(.is-fullscreen) .titlebar-button-container.mod-right {
+  background-color: transparent;
 }
 
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .view-header {
-  border-bottom: var(--file-header-border);
+/* A visible title bar matches the tab row's height, so the controls get
+   the same breathing room they have in the hidden frame, and stay above
+   its hairline. Obsidian offsets the workspace by this same variable.
+   The settings pop-out window always shows a title bar, in either frame
+   style, so it gets the same treatment. */
+body.is-frameless:not(.is-hidden-frameless, .mod-macos),
+body.is-frameless.is-popout-modal:not(.mod-macos) {
+  --titlebar-height: var(--header-height);
 }
 
-.workspace-leaf.mod-active .view-header,
-.workspace-leaf:focus-within .view-header {
-  border-bottom-color: var(--ordo-c-border-focus);
+body.is-frameless:not(.is-hidden-frameless, .mod-macos) .titlebar-button-container.mod-right,
+body.is-frameless.is-popout-modal:not(.mod-macos) .titlebar-button-container.mod-right {
+  height: calc(var(--titlebar-height) - var(--ordo-border-width));
 }
 
-.workspace-leaf.mod-active .view-header-title {
-  color: var(--ordo-c-text-1);
+body:not(.mod-macos) .titlebar-button-container.mod-right .titlebar-button {
+  display: flex;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: var(--ordo-radius-full);
+  background-color: var(--ordo-c-field);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-normal) 5%, transparent);
+  color: var(--text-normal);
+}
+
+body:not(.mod-macos) .titlebar-button-container.mod-right .titlebar-button:hover {
+  background-color: var(--ordo-c-field-hover);
+  color: var(--text-normal);
+}
+
+body:not(.mod-macos) .titlebar-button-container.mod-right .titlebar-button:active {
+  background-color: var(--ordo-c-selected);
+}
+
+body:not(.mod-macos) .titlebar-button-container.mod-right .titlebar-button > svg {
+  display: none;
+}
+
+body:not(.mod-macos) .titlebar-button-container.mod-right .titlebar-button:is(.mod-minimize, .mod-maximize, .mod-close)::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  mask: var(--ordo-window-glyph) center / 16px no-repeat;
+  opacity: 0.68;
+  transition: opacity 120ms var(--ordo-ease-out);
+}
+
+body:not(.mod-macos) .titlebar-button-container.mod-right .titlebar-button:is(:hover, :active)::after {
+  opacity: 1;
+}
+
+.titlebar-button.mod-minimize {
+  --ordo-window-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path d='M4 10h8v2H4z'/></svg>");
+}
+
+.titlebar-button.mod-maximize {
+  --ordo-window-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path d='M7 4h4a1 1 0 0 1 1 1v4c-2 0-2-2-2-2v-.5a.5.5 0 0 0-.5-.5H9S7 6 7 4ZM4 7v4a1 1 0 0 0 1 1h4c0-2-2-2-2-2h-.5a.5.5 0 0 1-.5-.5V9S6 7 4 7Z'/></svg>");
+}
+
+.is-maximized .titlebar-button.mod-maximize {
+  --ordo-window-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path fill-rule='evenodd' d='M5 4h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 3v3h4V7Z'/></svg>");
+}
+
+.titlebar-button.mod-close {
+  --ordo-window-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path d='M4.293 5.707a1 1 0 0 1 1.414-1.414L8 6.586l2.293-2.293a1 1 0 0 1 1.414 1.414L9.414 8l2.293 2.293a1 1 0 0 1-1.414 1.414L8 9.414l-2.293 2.293a1 1 0 0 1-1.414-1.414L6.586 8Z'/></svg>");
 }
 
 /* Ribbon */
@@ -803,22 +847,68 @@ body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .view-header {
   border-right: 1px solid var(--ordo-c-border-rest);
 }
 
+/* Carry the column dividers up through the header row. Obsidian starts
+   the ribbon border and the sidedock resize handles below the header,
+   so the ribbon's header cap and each sidedock's top header draw the
+   missing segment. */
+body:not(.is-mobile) .workspace-ribbon.mod-primary::before {
+  border-right: 1px solid var(--ordo-c-border-rest);
+}
+
+body:not(.is-mobile) .mod-left-split > .workspace-tabs.mod-top > .workspace-tab-header-container {
+  border-right: var(--ordo-border-width) solid var(--ordo-divider);
+}
+
+body:not(.is-mobile) .mod-right-split > .workspace-tabs.mod-top > .workspace-tab-header-container {
+  border-left: var(--ordo-border-width) solid var(--ordo-divider);
+}
+
+body:not(.is-mobile) .mod-left-split > .workspace-tabs.mod-top > .workspace-tab-header-container,
+body:not(.is-mobile) .mod-right-split > .workspace-tabs.mod-top > .workspace-tab-header-container {
+  transition: border-color var(--ordo-duration-fast) var(--ordo-ease);
+}
+
+body:not(.is-mobile) .mod-left-split:has(> .workspace-leaf-resize-handle:is(:hover, .is-active)) > .workspace-tabs.mod-top > .workspace-tab-header-container {
+  border-right-color: var(--ordo-divider-hover);
+}
+
+body:not(.is-mobile) .mod-right-split:has(> .workspace-leaf-resize-handle:is(:hover, .is-active)) > .workspace-tabs.mod-top > .workspace-tab-header-container {
+  border-left-color: var(--ordo-divider-hover);
+}
+
 /* ============================================================
    7 · UI COMPONENTS — inputs, buttons, modals, etc.
    ============================================================ */
 
-/* Tabs retain native heights, curves, spacing, controls, and states.
-   Ordo's background, text, and border variables supply the palette.
-   No additional boxes or shadows appear inside the active tab. */
-
-/* Both curved ends need room inside their clipping container.
-   In Obsidian 1.14, the native 6px padding clips the 10px curves. */
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
-  padding-inline: max(15px, calc(var(--tab-curve) + var(--tab-outline-width)));
+/* Tabs read as a segmented selector: the active note is a quiet chip
+   with a hairline, and the others are plain labels. */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) {
+  --tab-curve: 0px;
+  --tab-radius: var(--ordo-radius-s);
+  --tab-radius-active: var(--ordo-radius-s);
+  --tab-background-active: var(--ordo-c-field);
+  --tab-outline-color: var(--ordo-c-border-rest);
+  --tab-outline-width: 1px;
 }
 
-/* The active outline already separates tabs; avoid duplicating it
-   with internal vertical divider lines. */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container {
+  border-bottom-color: transparent;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
+  margin-block: 0;
+  padding-block: 5px;
+  padding-inline: var(--ordo-space-4);
+  gap: var(--ordo-space-2);
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
+  border-radius: var(--ordo-radius-s);
+  padding-block: 0;
+}
+
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::before,
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::after,
 .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner::after {
   display: none;
 }
@@ -844,137 +934,37 @@ body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-
       box-shadow: none;
     }
 
-    body:not(.is-mobile):not(.is-grabbing) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active::before,
-    body:not(.is-mobile):not(.is-grabbing) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active::after {
-      box-shadow: none;
-    }
-
-    body:not(.is-mobile):not(.is-grabbing) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner::after,
-    body:not(.is-mobile):not(.is-grabbing) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-spacer::before,
-    body:not(.is-mobile):not(.is-grabbing) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-spacer::after {
+    body:not(.is-mobile):not(.is-grabbing) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner::after {
       content: '';
       position: absolute;
       position-anchor: --ordo-active-tab;
       pointer-events: none;
       z-index: 0;
-      transition: left var(--ordo-tab-motion) var(--ordo-ease), width var(--ordo-tab-motion) var(--ordo-ease);
-    }
-
-    body:not(.is-mobile):not(.is-grabbing) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner::after {
       left: anchor(left, -10000px);
       top: anchor(top);
       width: anchor-size(width);
       height: anchor-size(height);
       border-radius: var(--tab-radius-active);
-      corner-shape: var(--tab-corner-shape);
+      corner-shape: var(--corner-shape, round);
       background: var(--tab-background-active);
       box-shadow: 0 0 0 var(--tab-outline-width) var(--tab-outline-color);
-    }
-
-    body:not(.is-mobile):not(.is-grabbing) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-spacer::before,
-    body:not(.is-mobile):not(.is-grabbing) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-spacer::after {
-      top: calc(anchor(bottom) - var(--tab-curve));
-      width: var(--tab-curve);
-      height: var(--tab-curve);
-      background: radial-gradient(circle at var(--ordo-tab-curve-center) 0,
-        transparent calc(var(--tab-curve) - var(--tab-outline-width)),
-        var(--tab-outline-color) calc(var(--tab-curve) - var(--tab-outline-width)),
-        var(--tab-outline-color) var(--tab-curve),
-        var(--tab-background-active) var(--tab-curve));
-    }
-
-    body:not(.is-mobile):not(.is-grabbing) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-spacer::before {
-      --ordo-tab-curve-center: 0;
-      left: calc(anchor(left, -10000px) - var(--tab-curve));
-    }
-
-    body:not(.is-mobile):not(.is-grabbing) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-spacer::after {
-      --ordo-tab-curve-center: 100%;
-      left: anchor(right, -10000px);
+      transition: left var(--ordo-tab-motion) var(--ordo-ease), width var(--ordo-tab-motion) var(--ordo-ease);
     }
   }
 }
 
 /* --- Settings cards --- */
-/* Obsidian controls grouping, width, and the joined search field
-   and list. Each option has its own surface inside the frame. */
+/* Each group is one boxed list; hairlines separate its options. */
 .modal.mod-settings {
-  --setting-items-background: var(--ordo-c-bg-surface);
+  --setting-items-background: var(--ordo-c-bg-card);
   --setting-items-border-width: var(--ordo-border-width);
   --setting-items-border-color: var(--ordo-c-border-rest);
   --setting-items-radius: var(--ordo-radius-m);
-}
-
-.modal.mod-settings :is(.setting-items, .setting-group-search, .setting-item) {
-  background-clip: padding-box;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .modal.mod-settings :is(.setting-items, .setting-group-search, .setting-item) {
-    transition: border-color var(--ordo-duration-normal) var(--ordo-ease);
-  }
-
-  .modal.mod-settings .setting-item > .setting-item-info {
-    transition: opacity var(--ordo-duration-normal) var(--ordo-ease);
-  }
-}
-
-/* Limit the query to children that form the card. The title and its
-   outer gap do not activate the frame shared by search and list. */
-.modal.mod-settings .setting-group:has(> :is(.setting-items, .setting-group-search):is(:hover, :focus-within)),
-.modal.mod-settings .setting-item:where(:not(.setting-group *)):focus-within {
-  --setting-items-border-color: var(--ordo-c-border-focus);
-}
-
-/* Leave room for the lift effect without moving neighboring options. */
-.modal.mod-settings .setting-group > .setting-items:not(:empty) {
-  --setting-items-divider-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--ordo-space-4);
-  padding: var(--ordo-space-4);
-}
-
-.modal.mod-settings .setting-item:not(.setting-item-heading, .mod-empty-state),
-.modal.mod-settings .setting-group .setting-items > .setting-item:not(.setting-item-heading, .mod-empty-state) {
-  background-color: var(--code-background);
-  border-radius: var(--ordo-radius-s);
-  box-shadow: var(--ordo-shadow-rest);
-}
-
-@media (hover: hover) {
-  .modal.mod-settings .setting-item:where(:not(.setting-group *)):hover {
-    --setting-items-border-color: var(--ordo-c-border-focus);
-  }
-
-  /* Text retains its normal clarity on touchscreens. */
-  .modal.mod-settings .setting-item:not(.setting-item-heading, .is-disabled, .mod-empty-state) > .setting-item-info {
-    opacity: 0.7;
-  }
-
-  .modal.mod-settings .setting-item:not(.setting-item-heading, .is-disabled, .mod-empty-state):is(:hover, :focus-within) > .setting-item-info {
-    opacity: 1;
-  }
-}
-
-/* Use the same scale, shadow, and duration as note blocks. The outer
-   frame stays fixed while the background, text, and controls grow together. */
-@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  body:not(.is-mobile):not(.disable-animations) .modal.mod-settings .setting-item:not(.setting-item-heading, .is-disabled, .mod-empty-state) {
-    scale: 1;
-    transition: scale var(--ordo-block-lift-duration) var(--ordo-ease),
-      box-shadow var(--ordo-block-lift-duration) var(--ordo-ease),
-      border-color var(--ordo-duration-normal) var(--ordo-ease);
-  }
-
-  body:not(.is-mobile):not(.disable-animations) .modal.mod-settings .setting-item:not(.setting-item-heading, .is-disabled, .mod-empty-state):hover {
-    scale: var(--ordo-block-lift-scale);
-    box-shadow: var(--ordo-block-lift-shadow);
-    z-index: 1;
-  }
+  background: var(--ordo-c-bg-surface);
 }
 
 /* --- Inputs and buttons --- */
+/* One quiet fill; the accent appears only on focus. */
 input[type='text'],
 input[type='search'],
 input[type='email'],
@@ -984,12 +974,16 @@ input[type='date'],
 textarea,
 .dropdown,
 button {
-  background-color: var(--ordo-c-bg-elevated);
-  border: var(--ordo-border-width) solid var(--ordo-c-border-rest);
+  background-color: var(--ordo-c-field);
+  border: var(--ordo-border-width) solid color-mix(in srgb, var(--text-normal) 6%, transparent);
   border-radius: var(--ordo-radius-s);
   box-shadow: none;
-  color: var(--ordo-c-text-2);
+  color: var(--ordo-c-text-1);
   transition: var(--ordo-transition);
+}
+
+button {
+  font-weight: 500;
 }
 
 input[type='text']:hover,
@@ -1001,8 +995,7 @@ input[type='date']:hover,
 textarea:hover,
 .dropdown:hover,
 button:hover {
-  border-color: var(--ordo-c-border-focus);
-  color: var(--ordo-c-text-1);
+  background-color: var(--ordo-c-field-hover);
 }
 
 input[type='text']:focus,
@@ -1014,9 +1007,32 @@ input[type='date']:focus,
 textarea:focus,
 .dropdown:focus,
 button:focus-visible {
-  border-color: var(--ordo-c-border-focus);
-  box-shadow: var(--ordo-shadow-focus);
-  color: var(--ordo-c-text-1);
+  border-color: var(--ordo-c-focus-ring);
+  box-shadow: none;
+}
+
+/* Text fields draw their own focus ring. */
+input:is([type='text'], [type='search'], [type='email'], [type='password'], [type='number'], [type='date']):focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
+/* Icon buttons stay plain until hovered. */
+button.clickable-icon {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+/* Primary action: a high-contrast neutral, not the accent. */
+button.mod-cta {
+  background-color: var(--ordo-c-primary);
+  border-color: transparent;
+  color: var(--ordo-c-primary-text);
+}
+
+button.mod-cta:hover {
+  background-color: var(--ordo-c-primary-hover);
+  color: var(--ordo-c-primary-text);
 }
 
 /* Desktop selectors use Chromium's customizable picker. The button
@@ -1054,10 +1070,10 @@ button:focus-visible {
     max-block-size: min(360px, calc(100dvh - var(--ordo-space-9)));
     margin-block: var(--ordo-space-2);
     padding: var(--ordo-space-2);
-    border: var(--ordo-border-width) solid var(--ordo-c-border-focus);
+    border: var(--ordo-border-width) solid var(--ordo-c-border-rest);
     border-radius: var(--ordo-radius-m);
     corner-shape: var(--corner-shape, round);
-    background: var(--ordo-c-bg-surface);
+    background: var(--ordo-c-bg-popover);
     background-clip: padding-box;
     color: var(--ordo-c-text-1);
     box-shadow: var(--ordo-shadow-focus);
@@ -1078,13 +1094,12 @@ button:focus-visible {
   }
 
   body:not(.is-mobile) .modal.mod-settings select.dropdown:not([multiple]):not([size]) option:checked {
-    border-color: var(--ordo-c-border-focus);
-    background-color: color-mix(in srgb, var(--background-primary) 85%, #000);
+    background-color: var(--ordo-c-selected);
     color: var(--ordo-c-text-1);
   }
 
   body:not(.is-mobile) .modal.mod-settings select.dropdown:not([multiple]):not([size]) option:where(:not(:disabled)):is(:hover, :focus-visible) {
-    background-color: var(--ordo-c-bg-hover);
+    background-color: var(--ordo-c-field-hover);
     color: var(--ordo-c-text-1);
     outline: none;
   }
@@ -1123,11 +1138,6 @@ button:focus-visible {
   }
 }
 
-input:focus:not(:focus-visible),
-textarea:focus:not(:focus-visible) {
-  outline: none;
-}
-
 .clickable-icon {
   border-radius: var(--ordo-radius-s);
   color: var(--ordo-c-text-2);
@@ -1141,10 +1151,9 @@ textarea:focus:not(:focus-visible) {
 
 /* --- Status bar --- */
 .status-bar {
-  background-color: var(--ordo-c-bg-surface);
+  background-color: var(--ordo-c-bg-card);
   border: var(--ordo-border-width) solid var(--ordo-c-border-rest);
   border-radius: var(--ordo-radius-s);
-  box-shadow: var(--ordo-shadow-rest);
   box-sizing: border-box;
   margin: 0 var(--ordo-gutter) var(--ordo-gutter) auto;
   width: fit-content;
@@ -1166,22 +1175,27 @@ textarea:focus:not(:focus-visible) {
 }
 
 /* --- Modals, popovers, and menus --- */
-.modal-container .modal {
-  background: var(--ordo-c-bg-surface);
-  border: var(--ordo-border-width) solid var(--ordo-c-border-focus);
-  border-radius: var(--ordo-radius-m);
-  box-shadow: var(--ordo-shadow-focus);
-  overflow: hidden;
-}
-
+.modal-container .modal,
 .modal.mod-sidebar-layout,
 .prompt,
 .hover-popover,
-.menu {
-  background: var(--ordo-c-bg-surface);
-  border: var(--ordo-border-width) solid var(--ordo-c-border-focus);
+.menu,
+.suggestion-container {
+  background: var(--ordo-c-bg-card);
+  border: var(--ordo-border-width) solid var(--ordo-c-border-rest);
   border-radius: var(--ordo-radius-l);
   box-shadow: var(--ordo-shadow-focus);
+}
+
+.modal-container .modal,
+.suggestion-container {
+  overflow: hidden;
+}
+
+.menu,
+.suggestion-container {
+  background: var(--ordo-c-bg-popover);
+  border-radius: var(--ordo-radius-m);
 }
 
 /* The search field is part of the frame, without another inner outline. */
@@ -1191,21 +1205,14 @@ input.prompt-input:focus,
 input.prompt-input:focus-visible {
   background-color: transparent;
   border: 0;
-  border-bottom: var(--border-width) solid var(--background-secondary);
+  border-bottom: var(--ordo-border-width) solid var(--ordo-c-border-rest);
   border-radius: 0;
   box-shadow: none;
-}
-
-.suggestion-container {
-  background: var(--ordo-c-bg-surface);
-  border: var(--ordo-border-width) solid var(--ordo-c-border-focus);
-  border-radius: var(--ordo-radius-s);
-  box-shadow: var(--ordo-shadow-focus);
-  overflow: hidden;
+  outline: none;
 }
 
 .tooltip {
-  --tooltip-background: var(--ordo-c-bg-elevated);
+  --tooltip-background: var(--ordo-c-bg-popover);
   /* The native arrow uses this variable in all four orientations. */
   --background-modifier-message: var(--tooltip-background);
   transition: none;
@@ -1310,6 +1317,126 @@ input.prompt-input:focus-visible {
   background-color: var(--progress-complete);
 }
 
+/* --- Icon gestures, ported from ADB Scan --- */
+/* Icons move only in response to something: once on hover or when a
+   section opens. Each icon names its gesture; one rule plays it. */
+@media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lucide-bookmark, .lucide-check, .lucide-check-circle-2, .lucide-circle-check { --ordo-gesture: ordo-stamp; }
+  .lucide-folder-closed, .lucide-folder-plus, .lucide-calendar, .lucide-book-open, .lucide-quote { --ordo-gesture: ordo-hop; }
+  .lucide-search, .lucide-file-search, .lucide-edit, .lucide-edit-3, .lucide-pencil, .lucide-wrench { --ordo-gesture: ordo-turn; }
+  .lucide-tags, .lucide-bug, .help, .lucide-help-circle, .lucide-circle-help, .lucide-alert-triangle, .lucide-triangle-alert { --ordo-gesture: ordo-buzz; }
+  .lucide-layout-dashboard, .lucide-layout-list, .lucide-archive, .lucide-info, .lucide-chevrons-up-down { --ordo-gesture: ordo-pop; }
+  .lucide-list, .lucide-sort-asc, .lucide-gallery-vertical, .lucide-clipboard-list { --ordo-gesture: ordo-scroll-in; }
+  .lucide-git-fork { --ordo-gesture: ordo-beat; }
+  .lucide-flame, .lucide-zap { --ordo-gesture: ordo-flicker; }
+  .links-coming-in, .links-going-out, .lucide-files { --ordo-gesture: ordo-plug; }
+  .lucide-arrow-left { --ordo-gesture: ordo-back; }
+  .lucide-arrow-right { --ordo-gesture: ordo-forward; }
+
+  body:not(.disable-animations, .still-icons) :is(.clickable-icon:hover, .workspace-tab-header:is(:hover, .is-active), .callout:hover > .callout-title) .svg-icon {
+    animation: var(--ordo-gesture, none) 480ms var(--ordo-ease-out);
+  }
+
+  /* A checked task and a copied block are stamped. */
+  body:not(.disable-animations, .still-icons) :is(.task-list-item-checkbox:checked:focus, .copy-code-button .lucide-check) {
+    animation: ordo-stamp 460ms var(--ordo-ease-out);
+  }
+
+  /* The gear turns a little; new and close turn a quarter. */
+  body:not(.disable-animations, .still-icons) :is(.lucide-settings, .lucide-plus, .lucide-x) {
+    transition: rotate 400ms var(--ordo-ease-out);
+  }
+
+  body:not(.disable-animations, .still-icons) .clickable-icon:hover .lucide-settings {
+    rotate: 60deg;
+  }
+
+  body:not(.disable-animations, .still-icons) .clickable-icon:hover > :is(.lucide-plus, .lucide-x) {
+    rotate: 90deg;
+  }
+
+  /* Terminal: only the underscore blinks, and only under the pointer. */
+  body:not(.disable-animations, .still-icons) .clickable-icon:hover .lucide-terminal > :first-child {
+    animation: ordo-blink 1100ms var(--ordo-ease-in-out) infinite;
+  }
+
+  /* Sync: the arrows spin while the work lasts. */
+  body:not(.disable-animations, .still-icons) .sync-status-icon.mod-working .svg-icon {
+    animation: ordo-spin 900ms linear infinite;
+  }
+}
+
+@keyframes ordo-pop {
+  35% { scale: 0.8; }
+  70% { scale: 1.18; }
+}
+
+@keyframes ordo-buzz {
+  15% { rotate: -12deg; }
+  30% { rotate: 10deg; }
+  45% { rotate: -8deg; }
+  60% { rotate: 6deg; }
+  75% { rotate: -3deg; }
+}
+
+@keyframes ordo-beat {
+  15% { scale: 1.28; }
+  30% { scale: 1; }
+  45% { scale: 1.16; }
+  60% { scale: 1; }
+}
+
+@keyframes ordo-hop {
+  30% { translate: 0 -4px; }
+  55% { translate: 0; }
+  75% { translate: 0 -1.5px; }
+}
+
+@keyframes ordo-flicker {
+  15% { opacity: 0.2; }
+  30% { opacity: 1; }
+  45% { opacity: 0.45; }
+  60% { opacity: 1; }
+}
+
+@keyframes ordo-scroll-in {
+  from { translate: 0 5px; opacity: 0.2; }
+}
+
+@keyframes ordo-stamp {
+  from { scale: 1.4; opacity: 0.3; }
+  60% { scale: 0.92; opacity: 1; }
+}
+
+@keyframes ordo-turn {
+  35% { rotate: -35deg; }
+  70% { rotate: 12deg; }
+}
+
+@keyframes ordo-plug {
+  from { translate: -4px 4px; }
+  60% { translate: 1px -1px; }
+}
+
+@keyframes ordo-back {
+  40% { translate: -3px; }
+  70% { translate: 1px; }
+}
+
+@keyframes ordo-forward {
+  40% { translate: 3px; }
+  70% { translate: -1px; }
+}
+
+@keyframes ordo-blink {
+  58%, 90% { opacity: 0.12; }
+  48% { opacity: 1; }
+}
+
+@keyframes ordo-spin {
+  to { rotate: 1turn; }
+}
+
 /* ============================================================
    8 · EDITOR / MARKDOWN — CodeMirror, code, math, blockquotes,
        callouts, tables, links, images
@@ -1368,7 +1495,6 @@ input.prompt-input:focus-visible {
 .markdown-preview-view pre {
   background: var(--code-background);
   border-radius: var(--code-radius);
-  box-shadow: var(--ordo-shadow-rest);
   padding: 1rem 1.25rem;
   overflow-x: auto;
   font-family: var(--font-monospace);
@@ -1479,10 +1605,9 @@ input.prompt-input:focus-visible {
    repeating borders and padding around every code fragment. */
 .markdown-rendered :not(pre) > code,
 .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-inline-code {
-  --code-background: var(--ordo-c-bg-elevated);
-  --code-border-width: var(--ordo-border-width);
-  --code-border-color: var(--ordo-c-border-rest);
-  --code-radius: 4px;
+  --code-background: var(--ordo-c-field);
+  --code-border-width: 0px;
+  --code-radius: 5px;
 }
 
 /* Inline math is neutralized: LMath manages its own styling. */
@@ -1534,8 +1659,9 @@ input.prompt-input:focus-visible {
 }
 
 /* --- Callouts --- */
+/* A card with a hairline; only the icon carries the type color. */
 .callout {
-  background: var(--ordo-c-bg-surface);
+  background: var(--ordo-c-bg-card);
   border-color: var(--ordo-c-border-rest);
   padding: var(--callout-padding);
   margin-block-end: var(--ordo-p-spacing);
@@ -1543,11 +1669,12 @@ input.prompt-input:focus-visible {
 
 .callout-title {
   font-weight: 600;
-  font-size: var(--callout-title-size);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--ordo-c-text-1);
   margin-bottom: 0.5rem;
+}
+
+.callout-icon {
+  color: rgb(var(--callout-color));
 }
 
 .callout-content {
@@ -1558,7 +1685,7 @@ input.prompt-input:focus-visible {
 .callout[data-callout="info"],
 .callout[data-callout="todo"] { --callout-color: var(--color-blue-rgb); }
 .callout[data-callout="note"],
-.callout[data-callout="quote"] { --callout-color: 117, 117, 127; }
+.callout[data-callout="quote"] { --callout-color: 128, 128, 128; }
 .callout[data-callout="abstract"],
 .callout[data-callout="summary"],
 .callout[data-callout="tldr"] { --callout-color: var(--color-purple-rgb); }
@@ -1582,47 +1709,15 @@ input.prompt-input:focus-visible {
 .callout[data-callout="fail"],
 .callout[data-callout="missing"] { --callout-color: var(--color-red-rgb); }
 
-.callout[data-callout="info"],
-.callout[data-callout="todo"],
-.callout[data-callout="abstract"],
-.callout[data-callout="summary"],
-.callout[data-callout="tldr"],
-.callout[data-callout="tip"],
-.callout[data-callout="hint"],
-.callout[data-callout="important"],
-.callout[data-callout="example"],
-.callout[data-callout="success"],
-.callout[data-callout="check"],
-.callout[data-callout="done"],
-.callout[data-callout="question"],
-.callout[data-callout="help"],
-.callout[data-callout="faq"],
-.callout[data-callout="warning"],
-.callout[data-callout="caution"],
-.callout[data-callout="attention"],
-.callout[data-callout="warn"],
-.callout[data-callout="danger"],
-.callout[data-callout="error"],
-.callout[data-callout="bug"],
-.callout[data-callout="fail"],
-.callout[data-callout="missing"] {
-  border-left-color: rgb(var(--callout-color));
-}
-
-/* Code, callouts, blockquotes, and tasks share the same halo. Inside
-   a callout, highlight its card without adding halos to each task or quote. */
+/* Callouts share the code block's stronger hairline on hover. */
 @media screen and (hover: hover) {
-  .callout,
-  .markdown-rendered blockquote:not(.callout *),
-  .markdown-preview-view blockquote:not(.callout *),
-  .markdown-rendered .task-list-item:not(.callout *),
-  .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-task-line) {
+  .callout {
     --ordo-block-halo-duration: var(--ordo-duration-normal);
     transition: box-shadow var(--ordo-block-halo-duration) var(--ordo-ease);
   }
 
   /* The native widget contains paint and clips on hover. Reserve room
-     for the shadow without disabling contain: paint or changing dimensions. */
+     for the outline without disabling contain: paint or changing dimensions. */
   .markdown-source-view.mod-cm6 .cm-callout {
     --embed-block-shadow-hover: none;
     overflow-clip-margin: 24px;
@@ -1634,67 +1729,59 @@ input.prompt-input:focus-visible {
   }
 
   .callout:hover,
-  .markdown-source-view.mod-cm6 .cm-callout:hover > .markdown-rendered > .callout,
-  .markdown-rendered blockquote:not(.callout *):hover,
-  .markdown-preview-view blockquote:not(.callout *):hover,
-  .markdown-rendered .task-list-item:not(.callout *):hover,
-  .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-task-line):hover {
+  .markdown-source-view.mod-cm6 .cm-callout:hover > .markdown-rendered > .callout {
     box-shadow: var(--ordo-code-halo);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .callout,
-    .markdown-rendered blockquote:not(.callout *),
-    .markdown-preview-view blockquote:not(.callout *),
-    .markdown-rendered .task-list-item:not(.callout *),
-    .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-task-line) {
+    .callout {
       --ordo-block-halo-duration: 0ms;
     }
   }
 }
 
-/* Block lift: surfaces grow from the center without moving upward
+/* Block lift (optional, off by default): surfaces grow from the center without moving upward
    or changing the note's layout. The original baseline is stored at
    .dev/checkpoints/before-block-lift-01/theme.css. */
 @media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  body:not(.is-mobile):not(.disable-animations) {
+  body.block-lift:not(.is-mobile):not(.disable-animations) {
     --ordo-block-lift-shadow: var(--ordo-shadow-m), var(--ordo-code-halo);
     --ordo-block-lift-scale: 1.012;
     --ordo-block-lift-duration: calc(var(--ordo-duration-normal) * 1.5);
   }
 
-  body:not(.is-mobile):not(.disable-animations) .callout,
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-content {
+  body.block-lift:not(.is-mobile):not(.disable-animations) .callout,
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-content {
     --ordo-block-halo-duration: calc(var(--ordo-duration-normal) * 1.5);
     --ordo-code-halo-duration: calc(var(--ordo-duration-normal) * 1.5);
   }
 
-  body:not(.is-mobile):not(.disable-animations) .callout:not(.callout *),
-  body:not(.is-mobile):not(.disable-animations) .markdown-rendered :is(pre, blockquote, ul, ol, table, img:not(.emoji), video, .markdown-embed, .file-embed, .mermaid, .lmath-container, .math-block):not(.callout *):not(blockquote *):not(ul *):not(ol *),
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-embed-block {
+  body.block-lift:not(.is-mobile):not(.disable-animations) .callout:not(.callout *),
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-rendered :is(pre, blockquote, ul, ol, table, img:not(.emoji), video, .markdown-embed, .file-embed, .mermaid, .lmath-container, .math-block):not(.callout *):not(blockquote *):not(ul *):not(ol *),
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-embed-block {
     transition: box-shadow var(--ordo-block-lift-duration) var(--ordo-ease),
       scale var(--ordo-block-lift-duration) var(--ordo-ease), opacity 0.25s linear;
   }
 
-  body:not(.is-mobile):not(.disable-animations) .markdown-preview-view .callout:not(.callout *):not(.cm-embed-block *):not(.markdown-embed *):not(.file-embed *),
-  body:not(.is-mobile):not(.disable-animations) .markdown-rendered :is(pre, blockquote, ul, ol, table, img:not(.emoji), video, .markdown-embed, .file-embed, .mermaid, .lmath-container, .math-block):not(.cm-embed-block *):not(.callout *):not(blockquote *):not(ul *):not(ol *):not(.markdown-embed *):not(.file-embed *):not(.mermaid *):not(.lmath-container *),
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.cm-embed-block, .image-embed:not(.cm-embed-block *)) {
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-preview-view .callout:not(.callout *):not(.cm-embed-block *):not(.markdown-embed *):not(.file-embed *),
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-rendered :is(pre, blockquote, ul, ol, table, img:not(.emoji), video, .markdown-embed, .file-embed, .mermaid, .lmath-container, .math-block):not(.cm-embed-block *):not(.callout *):not(blockquote *):not(ul *):not(ol *):not(.markdown-embed *):not(.file-embed *):not(.mermaid *):not(.lmath-container *),
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.cm-embed-block, .image-embed:not(.cm-embed-block *)) {
     scale: 1;
     transition: scale var(--ordo-block-lift-duration) var(--ordo-ease),
       box-shadow var(--ordo-block-lift-duration) var(--ordo-ease), opacity 0.25s linear;
   }
 
-  body:not(.is-mobile):not(.disable-animations) .markdown-preview-view .callout:not(.callout *):not(.cm-embed-block *):not(.markdown-embed *):not(.file-embed *):hover,
-  body:not(.is-mobile):not(.disable-animations) .markdown-rendered :is(pre, blockquote, ul, ol, table, img:not(.emoji), video, .markdown-embed, .file-embed, .mermaid, .lmath-container, .math-block):not(.cm-embed-block *):not(.callout *):not(blockquote *):not(ul *):not(ol *):not(.markdown-embed *):not(.file-embed *):not(.mermaid *):not(.lmath-container *):hover,
-  body:not(.is-mobile):not(.disable-animations) .markdown-preview-view .markdown-preview-sizer > :is(.el-pre, .el-div, .el-blockquote, .el-table, .el-ul, .el-ol, .el-p):hover :is(.callout, pre, blockquote, ul, ol, table, img:not(.emoji), video, .markdown-embed, .file-embed, .mermaid, .lmath-container, .math-block):not(.cm-embed-block *):not(.callout *):not(blockquote *):not(ul *):not(ol *):not(.markdown-embed *):not(.file-embed *):not(.mermaid *):not(.lmath-container *),
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.cm-embed-block, .image-embed:not(.cm-embed-block *)):hover {
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-preview-view .callout:not(.callout *):not(.cm-embed-block *):not(.markdown-embed *):not(.file-embed *):hover,
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-rendered :is(pre, blockquote, ul, ol, table, img:not(.emoji), video, .markdown-embed, .file-embed, .mermaid, .lmath-container, .math-block):not(.cm-embed-block *):not(.callout *):not(blockquote *):not(ul *):not(ol *):not(.markdown-embed *):not(.file-embed *):not(.mermaid *):not(.lmath-container *):hover,
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-preview-view .markdown-preview-sizer > :is(.el-pre, .el-div, .el-blockquote, .el-table, .el-ul, .el-ol, .el-p):hover :is(.callout, pre, blockquote, ul, ol, table, img:not(.emoji), video, .markdown-embed, .file-embed, .mermaid, .lmath-container, .math-block):not(.cm-embed-block *):not(.callout *):not(blockquote *):not(ul *):not(ol *):not(.markdown-embed *):not(.file-embed *):not(.mermaid *):not(.lmath-container *),
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.cm-embed-block, .image-embed:not(.cm-embed-block *)):hover {
     scale: var(--ordo-block-lift-scale);
   }
 
   /* Sibling code, quote, and list lines respond to hover together,
      independently of the text caret. The shared code frame remains
      a single card, including empty rows. */
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-codeblock-bg, .HyperMD-quote, .HyperMD-list-line) {
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-codeblock-bg, .HyperMD-quote, .HyperMD-list-line) {
     position: relative;
     scale: none;
     transform-origin: center;
@@ -1704,11 +1791,11 @@ input.prompt-input:focus-visible {
 
   /* The opening fence contains controls that extend across following
      lines. Keep its layer until the exit animation finishes. */
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin-bg {
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin-bg {
     z-index: var(--ordo-code-first-layer, auto);
   }
 
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .HyperMD-codeblock-bg::before {
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .HyperMD-codeblock-bg::before {
     /* The opaque overlap covers subpixel seams throughout the transition,
        including while the shared background appears or disappears. */
     top: -1px;
@@ -1718,42 +1805,42 @@ input.prompt-input:focus-visible {
     transition: box-shadow 0s var(--ordo-code-layer-delay, var(--ordo-block-lift-duration));
   }
 
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin-bg::before {
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin-bg::before {
     top: 0;
   }
 
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .HyperMD-codeblock-end-bg::before {
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .HyperMD-codeblock-end-bg::before {
     bottom: 0;
   }
 
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .HyperMD-codeblock-bg {
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .HyperMD-codeblock-bg {
     --ordo-edit-row-scale: var(--ordo-block-lift-scale);
   }
 
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .HyperMD-codeblock-bg:hover,
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .HyperMD-codeblock-bg:has(~ .HyperMD-codeblock-bg:hover):not(.HyperMD-codeblock-end-bg):not(:has(~ .HyperMD-codeblock-end-bg ~ .HyperMD-codeblock-bg:hover)),
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .HyperMD-codeblock-bg:hover:not(.HyperMD-codeblock-end-bg) ~ .HyperMD-codeblock-bg:not(.HyperMD-codeblock-bg:hover ~ .HyperMD-codeblock-end-bg ~ .HyperMD-codeblock-bg),
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover,
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):has(~ :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover):not(:has(~ :not(:is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock)) ~ :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover)),
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover ~ :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):not(:is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover ~ :not(:is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock)) ~ *) {
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .HyperMD-codeblock-bg:hover,
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .HyperMD-codeblock-bg:has(~ .HyperMD-codeblock-bg:hover):not(.HyperMD-codeblock-end-bg):not(:has(~ .HyperMD-codeblock-end-bg ~ .HyperMD-codeblock-bg:hover)),
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .HyperMD-codeblock-bg:hover:not(.HyperMD-codeblock-end-bg) ~ .HyperMD-codeblock-bg:not(.HyperMD-codeblock-bg:hover ~ .HyperMD-codeblock-end-bg ~ .HyperMD-codeblock-bg),
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover,
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):has(~ :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover):not(:has(~ :not(:is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock)) ~ :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover)),
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover ~ :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):not(:is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover ~ :not(:is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock)) ~ *) {
     scale: var(--ordo-edit-hover-scale, var(--ordo-edit-row-scale, var(--ordo-block-lift-scale)));
     --ordo-code-first-layer: 2;
     --ordo-code-line-shadow: none;
     --ordo-code-layer-delay: 0s;
   }
 
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-editor:has(.cm-selectionBackground) {
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-editor:has(.cm-selectionBackground) {
     --ordo-edit-hover-scale: none;
     --ordo-edit-hover-duration: 0ms;
     --ordo-code-row-factor: 1;
     --ordo-code-frame-factor: 1;
   }
 
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-content > [contenteditable='false'] {
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-content > [contenteditable='false'] {
     overflow-clip-margin: 32px;
   }
 
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-embed-block:not(.cm-table-widget, .cm-lang-base):hover {
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-embed-block:not(.cm-table-widget, .cm-lang-base):hover {
     --embed-block-shadow-hover: none;
     overflow: clip;
     overflow-clip-margin: 32px;
@@ -1762,29 +1849,29 @@ input.prompt-input:focus-visible {
   /* The native container is the full activation area, including padding
      and empty margins around its inner card. Descendants of another card
      lift with it instead of duplicating the effect. */
-  body:not(.is-mobile):not(.disable-animations) .markdown-preview-view .markdown-preview-sizer > :is(.el-pre, .el-div, .el-blockquote, .el-table, .el-ul, .el-ol, .el-p):hover :is(.callout, pre, blockquote, ul, ol, table, img:not(.emoji), video, .markdown-embed, .file-embed, .mermaid, .lmath-container, .math-block):not(.cm-embed-block *):not(.callout *):not(blockquote *):not(ul *):not(ol *):not(.markdown-embed *):not(.file-embed *):not(.mermaid *):not(.lmath-container *),
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-embed-block:hover :is(.callout, pre, blockquote, ul, ol, table, img:not(.emoji), video, .markdown-embed, .file-embed, .mermaid, .lmath-container, .math-block):not(.callout *):not(blockquote *):not(ul *):not(ol *):not(.markdown-embed *):not(.file-embed *):not(.mermaid *):not(.lmath-container *),
-  body:not(.is-mobile):not(.disable-animations) .callout:not(.callout *):hover,
-  body:not(.is-mobile):not(.disable-animations) .markdown-rendered :is(pre, blockquote, ul, ol, table, img:not(.emoji), video, .markdown-embed, .file-embed, .mermaid, .lmath-container, .math-block):not(.callout *):not(blockquote *):not(ul *):not(ol *):hover,
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .image-embed:not(.cm-embed-block *):hover,
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-embed-block:not(:has(.callout, pre, blockquote, ul, ol, table, img, video, .markdown-embed, .file-embed, .mermaid, .lmath-container, .math-block)):hover,
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-callout:hover > .markdown-rendered > .callout {
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-preview-view .markdown-preview-sizer > :is(.el-pre, .el-div, .el-blockquote, .el-table, .el-ul, .el-ol, .el-p):hover :is(.callout, pre, blockquote, ul, ol, table, img:not(.emoji), video, .markdown-embed, .file-embed, .mermaid, .lmath-container, .math-block):not(.cm-embed-block *):not(.callout *):not(blockquote *):not(ul *):not(ol *):not(.markdown-embed *):not(.file-embed *):not(.mermaid *):not(.lmath-container *),
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-embed-block:hover :is(.callout, pre, blockquote, ul, ol, table, img:not(.emoji), video, .markdown-embed, .file-embed, .mermaid, .lmath-container, .math-block):not(.callout *):not(blockquote *):not(ul *):not(ol *):not(.markdown-embed *):not(.file-embed *):not(.mermaid *):not(.lmath-container *),
+  body.block-lift:not(.is-mobile):not(.disable-animations) .callout:not(.callout *):hover,
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-rendered :is(pre, blockquote, ul, ol, table, img:not(.emoji), video, .markdown-embed, .file-embed, .mermaid, .lmath-container, .math-block):not(.callout *):not(blockquote *):not(ul *):not(ol *):hover,
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .image-embed:not(.cm-embed-block *):hover,
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-embed-block:not(:has(.callout, pre, blockquote, ul, ol, table, img, video, .markdown-embed, .file-embed, .mermaid, .lmath-container, .math-block)):hover,
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-callout:hover > .markdown-rendered > .callout {
     box-shadow: var(--ordo-block-lift-shadow);
   }
 
   /* Tasks belong to their list, and editor quotes belong to their block;
      avoid adding an independent shadow around each line. */
-  body:not(.is-mobile):not(.disable-animations) .markdown-rendered .task-list-item:hover,
-  body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover:not(.active-line-on .cm-active) {
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-rendered .task-list-item:hover,
+  body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover:not(.active-line-on .cm-active) {
     box-shadow: none;
   }
 
   @supports (anchor-name: --ordo-lift-start) and (anchor-scope: --ordo-lift-start) and (top: anchor(top)) {
-    body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-content {
+    body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-content {
       anchor-scope: --ordo-code-start, --ordo-code-end, --ordo-lift-start, --ordo-lift-end;
     }
 
-    body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-content::after {
+    body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-content::after {
       /* Use one background and one expansion for all code rows. */
       top: calc(anchor(--ordo-code-start top, 0px) + anchor-size(--ordo-code-start height, 0px) * (1 - 1 / var(--ordo-code-row-factor, var(--ordo-block-lift-scale))) / 2);
       bottom: calc(anchor(--ordo-code-end bottom, 0px) + anchor-size(--ordo-code-end height, 0px) * (1 - 1 / var(--ordo-code-row-factor, var(--ordo-block-lift-scale))) / 2);
@@ -1800,28 +1887,28 @@ input.prompt-input:focus-visible {
         width 0s var(--ordo-code-halo-duration);
     }
 
-    body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-content:has(> .HyperMD-codeblock-bg:hover)::after {
+    body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-content:has(> .HyperMD-codeblock-bg:hover)::after {
       scale: 1 var(--ordo-code-frame-factor, var(--ordo-block-lift-scale));
       transition-delay: 0s;
     }
 
     /* Find the first and last lines of the contiguous group under the
        pointer. Queries cover only visible quote and list lines. */
-    body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):not(:is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock) + *):hover,
-    body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):not(:is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock) + *):has(~ :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover):not(:has(~ :not(:is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock)) ~ :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover)) {
+    body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):not(:is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock) + *):hover,
+    body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):not(:is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock) + *):has(~ :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover):not(:has(~ :not(:is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock)) ~ :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover)) {
       anchor-name: --ordo-lift-start;
     }
 
-    body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):not(:has(+ :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock))):hover,
-    body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover ~ :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):not(:has(+ :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock))):not(:is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover ~ :not(:is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock)) ~ *) {
+    body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):not(:has(+ :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock))):hover,
+    body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover ~ :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):not(:has(+ :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock))):not(:is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover ~ :not(:is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock)) ~ *) {
       anchor-name: --ordo-lift-end;
     }
 
-    body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):not(:is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock) + *):not(:has(+ :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock))):hover {
+    body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):not(:is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock) + *):not(:has(+ :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock))):hover {
       anchor-name: --ordo-lift-start, --ordo-lift-end;
     }
 
-    body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-content::before {
+    body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-content::before {
       content: '';
       position: absolute;
       top: anchor(--ordo-lift-start top, 0px);
@@ -1839,7 +1926,7 @@ input.prompt-input:focus-visible {
         width 0s var(--ordo-block-lift-duration);
     }
 
-    body:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-content:has(> :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover)::before {
+    body.block-lift:not(.is-mobile):not(.disable-animations) .markdown-source-view.mod-cm6 .cm-content:has(> :is(.HyperMD-quote, .HyperMD-list-line):not(.HyperMD-codeblock):hover)::before {
       opacity: 1;
       transition-delay: 0s;
     }
@@ -1850,17 +1937,17 @@ input.prompt-input:focus-visible {
    in code, quotes, and lists, including reduced or disabled motion,
    to avoid restoring a layer with stale coordinates. Group hover
    is independent of the line containing the text caret. */
-body:not(.is-mobile) .markdown-source-view.mod-cm6 .cm-editor.cm-focused:has(.cm-content > :is(.HyperMD-codeblock-bg, .HyperMD-quote, .HyperMD-list-line):is(.cm-active, .cm-activeLine)) > .cm-scroller > :is(.cm-cursorLayer, .cm-selectionLayer) {
+body.block-lift:not(.is-mobile) .markdown-source-view.mod-cm6 .cm-editor.cm-focused:has(.cm-content > :is(.HyperMD-codeblock-bg, .HyperMD-quote, .HyperMD-list-line):is(.cm-active, .cm-activeLine)) > .cm-scroller > :is(.cm-cursorLayer, .cm-selectionLayer) {
   visibility: hidden;
 }
 
 /* eslint-disable css/no-important -- CodeMirror hides the native caret and selection with !important. This scoped exception restores them only while editing animated blocks. */
 /* The active line identifies the caret without querying other rows. */
-body:not(.is-mobile) .markdown-source-view.mod-cm6 .cm-editor.cm-focused .cm-content > :is(.HyperMD-codeblock-bg, .HyperMD-quote, .HyperMD-list-line):is(.cm-active, .cm-activeLine) {
+body.block-lift:not(.is-mobile) .markdown-source-view.mod-cm6 .cm-editor.cm-focused .cm-content > :is(.HyperMD-codeblock-bg, .HyperMD-quote, .HyperMD-list-line):is(.cm-active, .cm-activeLine) {
   caret-color: var(--caret-color) !important;
 }
 
-body:not(.is-mobile) .markdown-source-view.mod-cm6 .cm-editor.cm-focused:has(.cm-content > :is(.HyperMD-codeblock-bg, .HyperMD-quote, .HyperMD-list-line):is(.cm-active, .cm-activeLine)) .cm-content *::selection {
+body.block-lift:not(.is-mobile) .markdown-source-view.mod-cm6 .cm-editor.cm-focused:has(.cm-content > :is(.HyperMD-codeblock-bg, .HyperMD-quote, .HyperMD-list-line):is(.cm-active, .cm-activeLine)) .cm-content *::selection {
   background-color: var(--text-selection) !important;
 }
 /* eslint-enable css/no-important */
@@ -2039,23 +2126,15 @@ span[src$="#interface"] img {
    10 · SIDEBAR / NAV — file explorer, backlinks, tags
    ============================================================ */
 
-/* Match LMath's LaTeX card background: 85% note background and 15%
-   black in both color schemes, without depending on the plugin.
-   One token paints both animated selection and its native fallback. */
-.nav-files-container,
-.modal.mod-settings .vertical-tab-header {
-  --nav-item-background-active: color-mix(in srgb, var(--background-primary) 85%, #000);
-}
-
 /* Dots follow their folder's actual guide even when Obsidian extends
    the row to the left to paint the full selection. */
 .nav-files-container {
-  --ordo-nav-dot-size: 8px;
+  --ordo-nav-dot-size: 6px;
   --ordo-nav-dot-color: var(--ordo-c-border-rest);
 }
 
 .nav-files-container .nav-file-title.is-active {
-  --ordo-nav-dot-color: var(--ordo-c-text-1);
+  --ordo-nav-dot-color: var(--ordo-c-accent);
 }
 
 @supports (anchor-name: --ordo-explorer-label) and (anchor-scope: --ordo-explorer-label) {
@@ -2173,41 +2252,25 @@ span[src$="#interface"] img {
 .nav-folder-title.is-active,
 .tree-item-self.is-active,
 .modal.mod-settings .vertical-tab-nav-item.is-active {
-  position: relative;
+  background-color: var(--nav-item-background-active);
   box-shadow: none;
-}
-
-/* A real border on a decoration does not change row dimensions.
-   This avoids the faint edge left by the old inset selection shadow. */
-.nav-file-title.is-active::after,
-.nav-folder-title.is-active::after,
-.tree-item-self.is-active::after,
-.modal.mod-settings .vertical-tab-nav-item.is-active::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  box-sizing: border-box;
-  border: var(--ordo-border-width) solid var(--ordo-c-border-focus);
-  border-radius: inherit;
-  corner-shape: inherit;
-  pointer-events: none;
 }
 
 /* Clicking an open note again adds has-focus in the explorer.
    That state uses the outline color as a fill without another shadow. */
 body:not(.is-phone) .workspace-leaf.mod-active .nav-files-container .tree-item-self.has-focus:not(.is-being-renamed) {
-  --ordo-nav-focused-fill: var(--ordo-c-border-focus);
+  --ordo-nav-focused-fill: color-mix(in srgb, var(--text-normal) 15%, transparent);
   background-color: var(--ordo-nav-focused-fill);
-  color: var(--text-on-accent);
+  color: var(--text-normal);
   box-shadow: none;
 }
 
 .nav-folder-title-content {
   font-weight: 500;
   text-transform: none;
-  letter-spacing: 0.05em;
-  font-size: var(--font-adaptive-smallest);
-  color: var(--ordo-c-text-3);
+  letter-spacing: 0.01em;
+  font-size: var(--font-adaptive-smaller);
+  color: var(--ordo-c-text-2);
 }
 
 /* Each list shares a selection surface that slides between rows,
@@ -2233,8 +2296,6 @@ body:not(.is-phone) .workspace-leaf.mod-active .nav-files-container .tree-item-s
       anchor-scope: --ordo-selection;
       --ordo-selection-content: '';
       --ordo-selection-fill: var(--background-modifier-hover);
-      --ordo-selection-border: transparent;
-      --ordo-selection-border-width: 0px;
       --ordo-selection-radius: var(--radius-s);
       --ordo-selection-motion: calc(var(--ordo-duration-normal) * 1.5);
     }
@@ -2248,8 +2309,6 @@ body:not(.is-phone) .workspace-leaf.mod-active .nav-files-container .tree-item-s
     ) {
       --ordo-selection-content: none;
       --ordo-selection-fill: var(--nav-item-background-active);
-      --ordo-selection-border: var(--ordo-c-border-focus);
-      --ordo-selection-border-width: var(--ordo-border-width);
       --ordo-selection-radius: var(--nav-item-radius);
     }
 
@@ -2257,8 +2316,7 @@ body:not(.is-phone) .workspace-leaf.mod-active .nav-files-container .tree-item-s
       --ordo-selection-radius: var(--radius-m);
     }
 
-    /* Outlined lists must suppress the empty frame. Other lists use
-       the anchor's size and visibility. */
+    /* Lists with a persistent selection draw nothing without one. */
     body:not(.is-mobile):not(.is-grabbing) :is(
       .nav-files-container,
       .modal.mod-settings .vertical-tab-header-group-container,
@@ -2292,7 +2350,6 @@ body:not(.is-phone) .workspace-leaf.mod-active .nav-files-container .tree-item-s
       width: anchor-size(width);
       height: anchor-size(height);
       box-sizing: border-box;
-      border: var(--ordo-selection-border-width) solid var(--ordo-selection-border);
       border-radius: var(--ordo-selection-radius);
       corner-shape: var(--corner-shape, round);
       background: var(--ordo-selection-fill);
@@ -2333,15 +2390,6 @@ body:not(.is-phone) .workspace-leaf.mod-active .nav-files-container .tree-item-s
       background-color: var(--ordo-nav-focused-fill, transparent);
     }
 
-    body:not(.is-mobile):not(.is-grabbing) :is(
-      .nav-files-container,
-      .modal.mod-settings .vertical-tab-header-group-container,
-      .modal.mod-settings .setting-search-results,
-      .workspace-leaf-content[data-type='outline'] .view-content,
-      .workspace-leaf-content[data-type='bookmarks'] .view-content
-    ) :is(.nav-file-title, .nav-folder-title, .tree-item-self, .vertical-tab-nav-item).is-active::after {
-      display: none;
-    }
   }
 }
 
@@ -2411,13 +2459,6 @@ body:not(.is-phone) .workspace-leaf.mod-active .nav-files-container .tree-item-s
         position: relative;
       }
 
-      /* Keep the outline above hover, but clear its opaque fill while the
-         pointer is in the group. The retained hover stays visible in gaps
-         and while moving away from the active row. */
-      &:is(.nav-files-container, .vertical-tab-header-group-container, .setting-search-results, .mod-root .workspace-tab-header-container-inner, .workspace-leaf-content .view-content):hover::after {
-        background-color: transparent;
-      }
-
       /* Search reserves ::before for its loading indicator. */
       &:not(.search-result-container)::before,
       &.search-result-container::after {
@@ -2476,7 +2517,7 @@ body:not(.is-phone) .workspace-leaf.mod-active .nav-files-container .tree-item-s
 
           /* Focus keeps its solid selection cue and gains a subtle tint. */
           &.tree-item-self.has-focus:not(.is-being-renamed):where(.workspace-leaf.mod-active .nav-files-container *) {
-            background-color: color-mix(in srgb, var(--ordo-nav-focused-fill) 92%, var(--text-on-accent));
+            background-color: color-mix(in srgb, var(--ordo-nav-focused-fill) 92%, var(--text-normal));
           }
 
           &.workspace-tab-header > .workspace-tab-header-inner {
@@ -2767,23 +2808,84 @@ body div.dataview-error-box {
   --metadata-input-font-size: var(--font-adaptive-smaller);
 }
 
-/* On mobile, the note uses the full native surface. Desktop cards
-   do not add borders or margins to touch navigation. */
-.is-mobile .workspace-tab-container {
-  margin: 0;
-  width: auto;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.is-mobile .workspace-leaf,
-.is-mobile .view-header {
-  border-radius: 0;
-}
-
+/* On mobile, the note uses the full native surface. */
 .is-mobile .view-header {
   border-bottom: 0;
+}
+
+/* Mobile shell — warmer ink, a serif title, round controls and a solid
+   pill navigator, following the Claude mobile app's proportions. */
+.is-mobile {
+  --ordo-font-display: 'Source Serif 4', 'Newsreader', 'Iowan Old Style', 'Charter', ui-serif, Georgia, serif;
+}
+
+.is-mobile.theme-dark {
+  --ordo-text-1: #f0efec;
+  --ordo-text-2: #bdbcb8;
+  --ordo-text-3: #98978f;
+}
+
+.is-mobile.theme-light {
+  --ordo-text-1: #1f1e1c;
+  --ordo-text-2: #5b5a55;
+  --ordo-text-3: #86847d;
+}
+
+.is-mobile .inline-title,
+.is-mobile .workspace-drawer-vault-name {
+  font-family: var(--ordo-font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.is-mobile .mobile-navbar,
+.is-mobile .mobile-navbar.mod-raised {
+  background: var(--ordo-c-bg-card);
+  border: var(--ordo-border-width) solid var(--ordo-c-border-rest);
+  border-radius: 999px;
+  box-shadow: var(--ordo-shadow-focus);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.is-mobile .mobile-navbar-action {
+  border-radius: 999px;
+  transition: background-color 120ms ease;
+}
+
+.is-mobile .mobile-navbar-action:active {
+  background-color: var(--ordo-c-field-hover);
+}
+
+/* New note / tab is the one inverted, high-contrast action. */
+.is-mobile .mobile-navbar-action:has(.lucide-plus) {
+  --icon-color: var(--ordo-c-primary-text);
+  --icon-color-hover: var(--ordo-c-primary-text);
+  --icon-color-active: var(--ordo-c-primary-text);
+  background-color: var(--ordo-c-primary);
+  color: var(--ordo-c-primary-text);
+}
+
+.is-mobile .mobile-navbar-action:has(.lucide-plus) .svg-icon {
+  color: var(--ordo-c-primary-text);
+  stroke: currentColor;
+}
+
+.is-mobile .view-header .clickable-icon,
+.is-mobile .view-header-nav-buttons {
+  background-color: var(--ordo-c-field);
+  border-radius: 999px;
+}
+
+.is-phone .workspace-drawer .tree-item-self {
+  min-height: 46px;
+  padding-inline: 18px;
+  border-radius: 999px;
+  font-size: var(--font-ui-medium);
+}
+
+.is-phone .workspace-drawer .tree-item-self.is-active {
+  background-color: var(--ordo-c-field);
 }
 
 /* The explorer gradient also covers its horizontal edges. */
@@ -2841,7 +2943,7 @@ body.disable-animations *::after {
 }
 
 :focus-visible {
-  outline: 2px solid var(--ordo-c-border-focus);
+  outline: 2px solid var(--ordo-c-focus-ring);
   outline-offset: 2px;
 }
 
@@ -2852,7 +2954,7 @@ body.disable-animations *::after {
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--ordo-c-border-focus);
+  outline: 2px solid var(--ordo-c-focus-ring);
   outline-offset: 2px;
 }
 
@@ -2874,9 +2976,7 @@ textarea:focus-visible {
    ============================================================ */
 
 body.styled-scrollbar {
-  --scrollbar-active-thumb-bg: var(--ordo-c-border-focus);
   --scrollbar-bg: transparent;
-  --scrollbar-thumb-bg: var(--ordo-c-border-rest);
 }
 
 /* ============================================================
@@ -2895,11 +2995,9 @@ body.styled-scrollbar {
     --ordo-text-3: #666;
     --ordo-shadow-rest: none;
     --ordo-shadow-focus: none;
-    --ordo-shadow-ink: transparent;
     --code-background: #eeeeee;
   }
 
-  .workspace-tab-container,
   .workspace-sidedock-vault-profile,
   .workspace-leaf-content {
     box-shadow: none;
@@ -2994,16 +3092,16 @@ body.max .markdown-preview-view,
 
 /* @settings
 
-name: Ordo Test
-id: ordo-test-style
+name: Ordo
+id: ordo
 settings:
   -
     id: ordo-help
-    title: Ordo Test
+    title: Ordo
     type: heading
     level: 2
     collapsed: false
-    description: Complete token system. Dark and light grays with uniform backgrounds and progressive focus on borders and shadows.
+    description: Neutral surfaces, hairline borders, soft radii, and very little color.
   -
     id: base-colors
     title: Base colors
@@ -3013,7 +3111,7 @@ settings:
   -
     id: ordo-h
     title: Hue
-    description: Cool tint across the grayscale palette. The original hue is 240.
+    description: Tint of the grayscale palette, visible when saturation is above 0.
     type: variable-number-slider
     default: 240
     min: 180
@@ -3022,9 +3120,9 @@ settings:
   -
     id: ordo-s
     title: Base saturation
-    description: 0% produces neutral gray. The original saturation is 6.
+    description: 0% produces neutral gray, the default.
     type: variable-number-slider
-    default: 6
+    default: 0
     min: 0
     max: 14
     step: 1
@@ -3033,7 +3131,7 @@ settings:
     id: ordo-l
     title: Background lightness (dark)
     type: variable-number-slider
-    default: 10.5
+    default: 9.8
     min: 6
     max: 18
     step: 0.5
@@ -3042,9 +3140,9 @@ settings:
     id: ordo-l-light
     title: Background lightness (light)
     type: variable-number-slider
-    default: 74
-    min: 68
-    max: 86
+    default: 97.6
+    min: 90
+    max: 98
     step: 0.5
     format: '%'
   -
@@ -3052,57 +3150,57 @@ settings:
     title: Red
     type: variable-themed-color
     format: hex
-    default-light: '#a85252'
-    default-dark: '#c98181'
+    default-light: '#c01c28'
+    default-dark: '#ff7b63'
   -
     id: ordo-orange
     title: Orange
     type: variable-themed-color
     format: hex
-    default-light: '#a86b3d'
-    default-dark: '#c99a6b'
+    default-light: '#b34700'
+    default-dark: '#ffa348'
   -
     id: ordo-yellow
     title: Yellow
     type: variable-themed-color
     format: hex
-    default-light: '#8a7526'
-    default-dark: '#c2b071'
+    default-light: '#8a6103'
+    default-dark: '#f8e45c'
   -
     id: ordo-green
     title: Green
     type: variable-themed-color
     format: hex
-    default-light: '#5c8a5c'
-    default-dark: '#83ae83'
+    default-light: '#1b7a4d'
+    default-dark: '#8ff0a4'
   -
     id: ordo-cyan
     title: Cyan
     type: variable-themed-color
     format: hex
-    default-light: '#3f8a8a'
-    default-dark: '#6fadad'
+    default-light: '#0f6f80'
+    default-dark: '#7bd5e0'
   -
     id: ordo-blue
     title: Blue
     type: variable-themed-color
     format: hex
-    default-light: '#55719e'
-    default-dark: '#8098bd'
+    default-light: '#1a65c0'
+    default-dark: '#78aeed'
   -
     id: ordo-purple
     title: Purple
     type: variable-themed-color
     format: hex
-    default-light: '#7563a0'
-    default-dark: '#9d8bbd'
+    default-light: '#813d9c'
+    default-dark: '#dc8add'
   -
     id: ordo-pink
     title: Pink
     type: variable-themed-color
     format: hex
-    default-light: '#9e5578'
-    default-dark: '#bd84a5'
+    default-light: '#a8326c'
+    default-dark: '#f2a0c4'
   -
     id: attenuation
     title: Dimming and focus
@@ -3154,16 +3252,16 @@ settings:
     id: ordo-radius-l
     title: Large radius
     type: variable-number-slider
-    default: 18
+    default: 14
     min: 0
     max: 30
     step: 1
     format: px
   -
     id: ordo-gutter
-    title: Panel spacing
+    title: Card spacing
     type: variable-number-slider
-    default: 14
+    default: 10
     min: 0
     max: 28
     step: 1
@@ -3295,6 +3393,17 @@ settings:
   -
     id: full-width-media
     title: Full-width images
+    type: class-toggle
+    default: false
+  -
+    id: block-lift
+    title: Lift blocks on hover
+    type: class-toggle
+    default: false
+  -
+    id: still-icons
+    title: Still icons
+    description: Turn off the icon gestures and keep the other animations.
     type: class-toggle
     default: false
   -

@@ -1,0 +1,155 @@
+{
+  "obsidian": "1.15.1",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "scale": 2,
+  "frame": "hidden",
+  "records": [
+    {
+      "file": "ordo-dark-00-hero.png",
+      "color": "dark",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-dark-01-home.png",
+      "color": "dark",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-dark-02-typography.png",
+      "color": "dark",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-dark-03-lists.png",
+      "color": "dark",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-dark-04-tables.png",
+      "color": "dark",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-dark-05-callouts.png",
+      "color": "dark",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-dark-06-code.png",
+      "color": "dark",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-dark-07-math.png",
+      "color": "dark",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-dark-08-links.png",
+      "color": "dark",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-dark-09-editor.png",
+      "color": "dark",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-dark-10-graph.png",
+      "color": "dark",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-dark-11-settings.png",
+      "color": "dark",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-light-00-hero.png",
+      "color": "light",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-light-01-home.png",
+      "color": "light",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-light-02-typography.png",
+      "color": "light",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-light-03-lists.png",
+      "color": "light",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-light-04-tables.png",
+      "color": "light",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-light-05-callouts.png",
+      "color": "light",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-light-06-code.png",
+      "color": "light",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-light-07-math.png",
+      "color": "light",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-light-08-links.png",
+      "color": "light",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-light-09-editor.png",
+      "color": "light",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-light-10-graph.png",
+      "color": "light",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "ordo-light-11-settings.png",
+      "color": "light",
+      "width": 3840,
+      "height": 2160
+    }
+  ]
+}
