@@ -133,9 +133,9 @@ body {
     color var(--ordo-duration-normal) var(--ordo-ease);
 
   /* --- Typography --- */
-  --ordo-font-ui: 'Inter', 'Inter Display', var(--font-default);
+  --ordo-font-ui: 'Fluvent Sans Serif', 'Inter', 'Inter Display', var(--font-default);
   --ordo-font-text: var(--ordo-font-ui);
-  --ordo-font-mono: 'JetBrains Mono', 'Fira Code', var(--font-monospace-default);
+  --ordo-font-mono: 'Fluvent Mono', 'JetBrains Mono', 'Fira Code', var(--font-monospace-default);
   --ordo-font-size-xs: 11px;
   --ordo-font-size-s: 12px;
   --ordo-font-size-m: 13px;
@@ -598,6 +598,12 @@ body {
   --h3-weight: 600;
   --h4-weight: 600;
   --inline-title-weight: 600;
+
+  /* Note titles and the two top heading levels use Fluvent Serif when it is
+     installed, and the text font otherwise. */
+  --inline-title-font: 'Fluvent Serif', var(--font-text);
+  --h1-font: 'Fluvent Serif', var(--font-text);
+  --h2-font: 'Fluvent Serif', var(--font-text);
   --bold-weight: 600;
 }
 
@@ -826,19 +832,19 @@ body:not(.mod-macos) .titlebar-button-container.mod-right .titlebar-button:is(:h
 }
 
 .titlebar-button.mod-minimize {
-  --ordo-window-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path d='M4 10h8v2H4z'/></svg>");
+  --ordo-window-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path fill-rule='evenodd' d='M4.75 10h6.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5Z'/></svg>");
 }
 
 .titlebar-button.mod-maximize {
-  --ordo-window-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path d='M7 4h4a1 1 0 0 1 1 1v4c-2 0-2-2-2-2v-.5a.5.5 0 0 0-.5-.5H9S7 6 7 4ZM4 7v4a1 1 0 0 0 1 1h4c0-2-2-2-2-2h-.5a.5.5 0 0 1-.5-.5V9S6 7 4 7Z'/></svg>");
+  --ordo-window-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path fill-rule='evenodd' d='M6 4.25h4A1.75 1.75 0 0 1 11.75 6v4A1.75 1.75 0 0 1 10 11.75H6A1.75 1.75 0 0 1 4.25 10V6A1.75 1.75 0 0 1 6 4.25ZM6 5.75A.25.25 0 0 0 5.75 6v4c0 .14.11.25.25.25h4a.25.25 0 0 0 .25-.25V6A.25.25 0 0 0 10 5.75Z'/></svg>");
 }
 
 .is-maximized .titlebar-button.mod-maximize {
-  --ordo-window-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path fill-rule='evenodd' d='M5 4h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 3v3h4V7Z'/></svg>");
+  --ordo-window-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path fill-rule='evenodd' d='M5 6h3.5C9.33 6 10 6.67 10 7.5V11c0 .83-.67 1.5-1.5 1.5H5c-.83 0-1.5-.67-1.5-1.5V7.5C3.5 6.67 4.17 6 5 6ZM5 7.5V11h3.5V7.5Z'/><path fill-rule='evenodd' d='M6.5 3.5H11c.83 0 1.5.67 1.5 1.5v4.5a.75.75 0 0 1-1.5 0V5H6.5a.75.75 0 0 1 0-1.5Z'/></svg>");
 }
 
 .titlebar-button.mod-close {
-  --ordo-window-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path d='M4.293 5.707a1 1 0 0 1 1.414-1.414L8 6.586l2.293-2.293a1 1 0 0 1 1.414 1.414L9.414 8l2.293 2.293a1 1 0 0 1-1.414 1.414L8 9.414l-2.293 2.293a1 1 0 0 1-1.414-1.414L6.586 8Z'/></svg>");
+  --ordo-window-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path fill-rule='evenodd' d='M4.47 5.53a.75.75 0 0 1 1.06-1.06l6 6a.75.75 0 0 1-1.06 1.06Z'/><path fill-rule='evenodd' d='M10.47 4.47a.75.75 0 0 1 1.06 1.06l-6 6a.75.75 0 0 1-1.06-1.06Z'/></svg>");
 }
 
 /* Ribbon */
@@ -2816,7 +2822,7 @@ body div.dataview-error-box {
 /* Mobile shell — warmer ink, a serif title, round controls and a solid
    pill navigator, following the Claude mobile app's proportions. */
 .is-mobile {
-  --ordo-font-display: 'Source Serif 4', 'Newsreader', 'Iowan Old Style', 'Charter', ui-serif, Georgia, serif;
+  --ordo-font-display: 'Fluvent Serif', 'Source Serif 4', 'Newsreader', 'Iowan Old Style', 'Charter', ui-serif, Georgia, serif;
 }
 
 .is-mobile.theme-dark {
