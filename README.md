@@ -2,7 +2,7 @@
 
 Ordo is a quiet, minimal [Obsidian](https://obsidian.md) theme with dark and light color schemes: neutral gray surfaces, hairline borders, soft radii, and very little color.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/images/cover-dark.png"><img src="assets/images/cover-light.png" alt="Ordo, a quiet theme for Obsidian: desktop windows and a phone in light and dark" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LubrieDev/ordo/main/assets/images/cover-dark.png"><img src="https://raw.githubusercontent.com/LubrieDev/ordo/main/assets/images/cover-light.png" alt="Ordo, a quiet theme for Obsidian: desktop windows and a phone in light and dark" width="100%"></picture>
 
 - A flat sidebar column, tabs as a segmented selector, and settings as grouped cards.
 - Continuous hairline dividers between the title bar, the ribbon, the sidebars, and the notes.
@@ -19,31 +19,31 @@ Ordo is a quiet, minimal [Obsidian](https://obsidian.md) theme with dark and lig
 
 <br><br><br><br><br><br><br><br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/images/split-dark.png"><img src="assets/images/split-light.png" alt="The same window split between the light and dark schemes" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LubrieDev/ordo/main/assets/images/split-dark.png"><img src="https://raw.githubusercontent.com/LubrieDev/ordo/main/assets/images/split-light.png" alt="The same window split between the light and dark schemes" width="100%"></picture>
 
 <br><br><br><br><br><br><br><br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/images/stack-dark.png"><img src="assets/images/stack-light.png" alt="Several notes in offset windows, light and dark" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LubrieDev/ordo/main/assets/images/stack-dark.png"><img src="https://raw.githubusercontent.com/LubrieDev/ordo/main/assets/images/stack-light.png" alt="Several notes in offset windows, light and dark" width="100%"></picture>
 
 <br><br><br><br><br><br><br><br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/images/layout-dark.png"><img src="assets/images/layout-light.png" alt="A desktop window and a phone screen" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LubrieDev/ordo/main/assets/images/layout-dark.png"><img src="https://raw.githubusercontent.com/LubrieDev/ordo/main/assets/images/layout-light.png" alt="A desktop window and a phone screen" width="100%"></picture>
 
 <br><br><br><br><br><br><br><br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/images/callouts-dark.png"><img src="assets/images/callouts-light.png" alt="Callouts, lists and headings" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LubrieDev/ordo/main/assets/images/callouts-dark.png"><img src="https://raw.githubusercontent.com/LubrieDev/ordo/main/assets/images/callouts-light.png" alt="Callouts, lists and headings" width="100%"></picture>
 
 <br><br><br><br><br><br><br><br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/images/code-dark.png"><img src="assets/images/code-light.png" alt="Code blocks and tables" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LubrieDev/ordo/main/assets/images/code-dark.png"><img src="https://raw.githubusercontent.com/LubrieDev/ordo/main/assets/images/code-light.png" alt="Code blocks and tables" width="100%"></picture>
 
 <br><br><br><br><br><br><br><br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/images/settings-dark.png"><img src="assets/images/settings-light.png" alt="Appearance settings grouped in cards" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LubrieDev/ordo/main/assets/images/settings-dark.png"><img src="https://raw.githubusercontent.com/LubrieDev/ordo/main/assets/images/settings-light.png" alt="Appearance settings grouped in cards" width="100%"></picture>
 
 <br><br><br><br><br><br><br><br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/images/details-dark.png"><img src="assets/images/details-light.png" alt="File list, window controls, tabs, tags and checkboxes" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LubrieDev/ordo/main/assets/images/details-dark.png"><img src="https://raw.githubusercontent.com/LubrieDev/ordo/main/assets/images/details-light.png" alt="File list, window controls, tabs, tags and checkboxes" width="100%"></picture>
 
 <br><br><br><br><br><br><br><br>
 
